@@ -78,7 +78,8 @@ export function sourceCodeJsonLd({
 	runtime,
 }: LinkedItem & {
 	description: string;
-	repositoryUrl: string;
+	// Left out for source without a public repository.
+	repositoryUrl?: string;
 	license: string;
 	runtime: string;
 	dateModified: string;

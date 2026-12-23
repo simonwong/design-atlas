@@ -42,9 +42,10 @@ export const skillCopy: SkillCopy = import.meta.env.SSR
 	: skillCopyJson;
 
 // Lists show the most starred first. The order comes from the snapshot, so a
-// live count never moves a card.
-function byStars<T extends { repo: string }>(entries: readonly T[]): T[] {
-	const starsOf = ({ repo }: T) => githubSnapshot.repos[repo]?.stars ?? 0;
+// live count never moves a card. An entry without a repository goes last.
+function byStars<T extends { repo?: string }>(entries: readonly T[]): T[] {
+	const starsOf = ({ repo }: T) =>
+		repo ? (githubSnapshot.repos[repo]?.stars ?? 0) : -1;
 	// oxlint-disable-next-line unicorn/no-array-sort -- sorts a copy; toSorted is not in our lib target
 	return [...entries].sort((a, b) => starsOf(b) - starsOf(a));
 }

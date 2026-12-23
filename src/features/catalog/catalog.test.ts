@@ -149,16 +149,18 @@ describe("licenses", () => {
 	// GitHub detects standard licenses. Custom terms come back as NOASSERTION.
 	it.each(
 		catalogEntries.flatMap((entry) =>
-			"license" in entry ? [[entry.name, entry] as const] : []
+			"license" in entry && entry.repo
+				? [[entry.name, entry.license, entry.repo] as const]
+				: []
 		)
-	)("%s agrees with the license GitHub detected", (_name, entry) => {
-		const detected = githubSnapshot.repos[entry.repo]?.license;
+	)("%s agrees with the license GitHub detected", (_name, license, repo) => {
+		const detected = githubSnapshot.repos[repo]?.license;
 		const expected = {
 			mit: ["MIT", "NOASSERTION"],
 			"apache-2.0": ["Apache-2.0"],
 			"commons-clause": ["NOASSERTION"],
 			"source-available": ["NOASSERTION"],
-		}[entry.license.kind];
+		}[license.kind];
 		expect(expected).toContain(detected);
 	});
 
@@ -204,7 +206,9 @@ describe("facts and helpers", () => {
 	});
 
 	it("has a star snapshot for every repository", () => {
-		const withRepo = catalogEntries.filter((entry) => "repo" in entry);
+		const withRepo = catalogEntries.filter(
+			(entry) => "repo" in entry && entry.repo
+		);
 		expect(starredRepos).toHaveLength(withRepo.length);
 		expect(starredRepos.every(({ stars }) => stars > 0)).toBeTruthy();
 	});

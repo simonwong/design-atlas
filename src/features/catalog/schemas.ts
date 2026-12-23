@@ -78,7 +78,8 @@ export const componentLibrarySchema = z.object({
 	...baseShape,
 	type: z.literal("component"),
 	id: z.string().regex(/^C-\d{3}$/u),
-	repo: repoSchema,
+	// Left out when the source is not in a public repository.
+	repo: repoSchema.optional(),
 	kinds: z.array(z.enum(libraryKinds)).min(1),
 	delivery: z.enum(deliveryModels),
 	frameworks: z.array(z.enum(["React", "React Native", "Vue", "HTML"])).min(1),

@@ -65,7 +65,9 @@ function readPrevious(): GithubSnapshot | undefined {
 }
 
 async function main(): Promise<void> {
-	const repos = [...componentInputs, ...skillInputs].map(({ repo }) => repo);
+	const repos = [...componentInputs, ...skillInputs].flatMap(
+		({ repo }) => repo ?? []
+	);
 	const token = process.env.GITHUB_TOKEN?.trim() || undefined;
 	const previous = readPrevious();
 	const results = await Promise.all(

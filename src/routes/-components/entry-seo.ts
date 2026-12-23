@@ -13,7 +13,7 @@ export function entrySourceCode(entry: ComponentLibrary | DesignSkill): JsonLd {
 		name: entry.name,
 		path: entryPath(entry),
 		description: entry.summary,
-		repositoryUrl: `https://github.com/${entry.repo}`,
+		repositoryUrl: entry.repo ? `https://github.com/${entry.repo}` : undefined,
 		license: entry.license.url,
 		runtime:
 			entry.type === "component"

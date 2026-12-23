@@ -150,7 +150,7 @@ function UpstreamLinks({
 			>
 				{hostname(entry.homepageUrl)}
 			</OutboundLink>
-			{"repo" in entry ? (
+			{"repo" in entry && entry.repo ? (
 				<a
 					aria-label={`${entry.name} on GitHub (opens in a new tab)`}
 					className="inline-flex min-h-11 items-center gap-2 text-[15px] text-ink-2 transition-colors hover:text-accent-ink active:text-accent-ink"
