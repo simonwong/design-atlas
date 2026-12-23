@@ -1,0 +1,318 @@
+{
+	"shadcn-ui": [
+		{
+			"name": "components",
+			"title": "Cards built from its components",
+			"sourceUrl": "https://ui.shadcn.com",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1700
+			}
+		},
+		{
+			"name": "dashboard",
+			"title": "Dashboard block",
+			"sourceUrl": "https://ui.shadcn.com/blocks",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1700
+			}
+		}
+	],
+	"react-bits": [
+		{
+			"name": "backgrounds",
+			"title": "Animated backgrounds",
+			"sourceUrl": "https://reactbits.dev/c/backgrounds",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1300
+			},
+			"clip": true
+		},
+		{
+			"name": "text",
+			"title": "Text animations",
+			"sourceUrl": "https://reactbits.dev/c/text-animations",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1300
+			}
+		}
+	],
+	"cult-ui": [
+		{
+			"name": "components",
+			"title": "Chart, phone, display and watch components",
+			"sourceUrl": "https://www.cult-ui.com",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 2300
+			}
+		}
+	],
+	"beui": [
+		{
+			"name": "components",
+			"title": "Animated components",
+			"sourceUrl": "https://beui.dev",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1700
+			},
+			"clip": true
+		},
+		{
+			"name": "motion",
+			"title": "Bookshelf, dropdown menu and before and after slider",
+			"sourceUrl": "https://beui.dev/components/motion",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1700
+			}
+		}
+	],
+	"obsidian-ui": [
+		{
+			"name": "components",
+			"title": "Dashboard and effects from the component gallery",
+			"sourceUrl": "https://www.obsidianui.dev/components",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 2600
+			}
+		}
+	],
+	"boardui": [
+		{
+			"name": "components",
+			"title": "Context menu, color picker, combobox and calendars",
+			"sourceUrl": "https://www.boardui.com/components",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 4000
+			}
+		},
+		{
+			"name": "templates",
+			"title": "Dashboard templates, part of Pro",
+			"sourceUrl": "https://www.boardui.com/templates",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1700
+			}
+		}
+	],
+	"bencho": [
+		{
+			"name": "blocks",
+			"title": "Budget chart, huddle and traffic blocks",
+			"sourceUrl": "https://bencho.dev",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 2600
+			},
+			"clip": true
+		},
+		{
+			"name": "cards",
+			"title": "Traffic chart, context meter and photo stack",
+			"sourceUrl": "https://bencho.dev",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 2600
+			}
+		}
+	],
+	"transitions-dev": [
+		{
+			"name": "library",
+			"title": "Card, number, text and menu transitions",
+			"sourceUrl": "https://transitions.dev/library.html",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1700
+			},
+			"clip": true
+		},
+		{
+			"name": "states",
+			"title": "Card stack and error state transitions",
+			"sourceUrl": "https://transitions.dev/library.html",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 2600
+			}
+		}
+	],
+	"heroui": [
+		{
+			"name": "components",
+			"title": "Calendar and color picker",
+			"sourceUrl": "https://heroui.com",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 3200
+			}
+		},
+		{
+			"name": "mail",
+			"title": "Mail app built with it",
+			"sourceUrl": "https://heroui.com",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 3200
+			}
+		}
+	],
+	"ant-design": [
+		{
+			"name": "components",
+			"title": "Form controls, buttons and feedback",
+			"sourceUrl": "https://ant.design/",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 2600
+			}
+		},
+		{
+			"name": "dashboard",
+			"title": "Dashboard with its components",
+			"sourceUrl": "https://ant.design/",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 2600
+			}
+		}
+	],
+	"rare-ui": [
+		{
+			"name": "display",
+			"title": "Display components",
+			"sourceUrl": "https://www.rareui.com/components",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 4000
+			},
+			"clip": true
+		},
+		{
+			"name": "ai",
+			"title": "AI interface components",
+			"sourceUrl": "https://www.rareui.com/components",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 4000
+			}
+		}
+	],
+	"radix-primitives": [
+		{
+			"name": "components",
+			"title": "Dialog and dropdown menu",
+			"sourceUrl": "https://www.radix-ui.com/primitives",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1300
+			}
+		},
+		{
+			"name": "dropdown",
+			"title": "What the dropdown menu handles for you",
+			"sourceUrl": "https://www.radix-ui.com/primitives",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 3700
+			}
+		}
+	],
+	"react-aria": [
+		{
+			"name": "table",
+			"title": "Table with sorting, selection and row menus",
+			"sourceUrl": "https://react-aria.adobe.com/",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1700
+			}
+		},
+		{
+			"name": "board",
+			"title": "Board with drag and drop",
+			"sourceUrl": "https://react-aria.adobe.com/",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 4200
+			}
+		}
+	],
+	"base-ui": [
+		{
+			"name": "navigation-menu",
+			"title": "Navigation menu demo",
+			"sourceUrl": "https://base-ui.com/react/components/navigation-menu",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 960
+			}
+		},
+		{
+			"name": "menubar",
+			"title": "Menubar demo",
+			"sourceUrl": "https://base-ui.com/react/components/menubar",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 960
+			}
+		},
+		{
+			"name": "combobox",
+			"title": "Combobox demo",
+			"sourceUrl": "https://base-ui.com/react/components/combobox",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 960
+			}
+		}
+	],
+	"animate-ui": [
+		{
+			"name": "primitives",
+			"title": "Animated primitives",
+			"sourceUrl": "https://animate-ui.com",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 960
+			},
+			"clip": true
+		}
+	]
+}

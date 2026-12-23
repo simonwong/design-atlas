@@ -1,0 +1,100 @@
+{
+	"fetchedAt": "2026-12-23",
+	"repos": {
+		"shadcn-ui/ui": {
+			"stars": 131404,
+			"license": "MIT",
+			"pushedAt": "2026-12-23T14:20:45Z"
+		},
+		"DavidHDev/react-bits": {
+			"stars": 54918,
+			"license": "NOASSERTION",
+			"pushedAt": "2026-12-23T06:14:20Z"
+		},
+		"imskyleen/animate-ui": {
+			"stars": 5510,
+			"license": "NOASSERTION",
+			"pushedAt": "2026-12-21T11:41:26Z"
+		},
+		"nolly-studio/cult-ui": {
+			"stars": 8197,
+			"license": "MIT",
+			"pushedAt": "2026-10-29T03:57:51Z"
+		},
+		"starc007/ui-components": {
+			"stars": 2275,
+			"license": "MIT",
+			"pushedAt": "2026-12-23T16:13:25Z"
+		},
+		"Atharvsinh-codez/ObsidianUI": {
+			"stars": 915,
+			"license": "MIT",
+			"pushedAt": "2026-12-15T13:27:58Z"
+		},
+		"BoardUI/boardui": {
+			"stars": 1700,
+			"license": "MIT",
+			"pushedAt": "2026-12-15T17:38:58Z"
+		},
+		"cabralorenzo/bencho": {
+			"stars": 261,
+			"license": "NOASSERTION",
+			"pushedAt": "2026-12-19T23:17:20Z"
+		},
+		"Jakubantalik/transitions.dev": {
+			"stars": 7779,
+			"license": "NOASSERTION",
+			"pushedAt": "2026-12-23T09:04:57Z"
+		},
+		"mui/base-ui": {
+			"stars": 11716,
+			"license": "MIT",
+			"pushedAt": "2026-12-23T10:28:41Z"
+		},
+		"heroui-inc/heroui": {
+			"stars": 31478,
+			"license": "Apache-2.0",
+			"pushedAt": "2026-12-23T11:34:36Z"
+		},
+		"ant-design/ant-design": {
+			"stars": 100723,
+			"license": "MIT",
+			"pushedAt": "2026-12-23T16:12:00Z"
+		},
+		"swamimalode07/rare-ui": {
+			"stars": 2799,
+			"license": "NOASSERTION",
+			"pushedAt": "2026-12-23T09:04:18Z"
+		},
+		"radix-ui/primitives": {
+			"stars": 19857,
+			"license": "MIT",
+			"pushedAt": "2026-12-23T15:03:13Z"
+		},
+		"adobe/react-spectrum": {
+			"stars": 16168,
+			"license": "Apache-2.0",
+			"pushedAt": "2026-12-22T22:40:37Z"
+		},
+		"nextlevelbuilder/ui-ux-pro-max-skill": {
+			"stars": 168176,
+			"license": "MIT",
+			"pushedAt": "2026-12-23T16:04:40Z"
+		},
+		"emilkowalski/skills": {
+			"stars": 67595,
+			"license": "MIT",
+			"pushedAt": "2026-12-17T15:15:45Z"
+		},
+		"Leonxlnx/taste-skill": {
+			"stars": 132773,
+			"license": "MIT",
+			"pushedAt": "2026-12-23T12:56:03Z"
+		},
+		"cathrynlavery/diagram-design": {
+			"stars": 83756,
+			"license": "MIT",
+			"pushedAt": "2026-12-22T19:59:33Z"
+		}
+	}
+}

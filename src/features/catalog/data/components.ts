@@ -1,0 +1,881 @@
+import type { ComponentLibraryInput } from "../schemas";
+
+// Component libraries, C-001 to C-015. IDs and slugs are permanent.
+export const componentInputs: readonly ComponentLibraryInput[] = [
+	{
+		type: "component",
+		id: "C-001",
+		slug: "shadcn-ui",
+		name: "shadcn/ui",
+		tagline:
+			"Styled React components you copy into your project and edit. Eight built-in looks.",
+		summary:
+			"shadcn/ui is a set of styled React components that a CLI copies into your repository as Tailwind CSS source. You choose one of eight visual styles and one of three unstyled libraries for the behavior underneath: Base UI, Radix UI or React Aria.",
+		verdict:
+			"The safest starting point for a new React and Tailwind product, because most other copy-in libraries here install next to it. The files are yours after that, so upstream fixes only arrive when you pull them in.",
+		bestFor: [
+			"New React and Tailwind CSS products",
+			"Teams that want to edit the component source",
+			"Adding other registries through one CLI",
+		],
+		notIdealFor: [
+			"Apps that expect fixes through npm updates",
+			"Projects without Tailwind CSS",
+		],
+		kinds: ["full-set"],
+		delivery: "source",
+		frameworks: ["React"],
+		styling: ["Tailwind CSS"],
+		primitiveBase: ["base-ui", "radix-ui", "react-aria"],
+		installCommand: "npx shadcn@latest init",
+		installNote: "to set up your project",
+		componentCountLabel: "66 components",
+		homepageUrl: "https://ui.shadcn.com",
+		repo: "shadcn-ui/ui",
+		license: {
+			kind: "mit",
+			label: "MIT",
+			url: "https://github.com/shadcn-ui/ui/blob/HEAD/LICENSE.md",
+		},
+		pricing: {
+			model: "free",
+			label: "Free and open source",
+		},
+		tags: ["registry", "forms", "open code", "design system"],
+		seoTitle: "shadcn/ui: React Components You Copy In | DesignAtlas",
+		seoDescription:
+			"What shadcn/ui looks like, how the CLI copies its React components into your project, which unstyled libraries it builds on, its MIT license and who it suits.",
+		evidence: {
+			delivery: "https://ui.shadcn.com/docs/installation",
+			styling: "https://ui.shadcn.com/docs",
+			base: "https://ui.shadcn.com/docs/cli",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "shadcn MCP server",
+			llmsTxt: "https://ui.shadcn.com/llms.txt",
+			skillInstallCmd: "npx skills add shadcn/ui",
+		},
+		sourceUrl: "https://github.com/shadcn-ui/ui",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-002",
+		slug: "react-bits",
+		name: "React Bits",
+		tagline: "239 animated text effects, backgrounds and components for React.",
+		summary:
+			"React Bits is a collection of 239 free animated React components: text effects, backgrounds, cursors, cards and small interactions. Each comes in JavaScript or TypeScript, with plain CSS or Tailwind CSS, and you copy its source into your project.",
+		verdict:
+			"Go here first when a landing page needs one strong effect. Many backgrounds run on the GPU, so check them on a mid-range phone, and use one or two per page.",
+		bestFor: [
+			"Landing pages and portfolios that need a strong effect",
+			"Projects already set up with the shadcn CLI",
+			"Editing the source of an effect",
+		],
+		notIdealFor: [
+			"Everyday product screens such as tables and forms",
+			"Selling or repackaging the components",
+			"Pages that must stay light: some effects need three or gsap",
+		],
+		kinds: ["animated"],
+		delivery: "source",
+		frameworks: ["React"],
+		styling: ["Tailwind CSS", "Plain CSS"],
+		primitiveBase: [],
+		installCommand: "npx shadcn@latest add @react-bits/SplitText-TS-TW",
+		installNote: "one component, here SplitText",
+		componentCountLabel: "239 components",
+		homepageUrl: "https://reactbits.dev",
+		repo: "DavidHDev/react-bits",
+		license: {
+			kind: "commons-clause",
+			label: "MIT + Commons Clause",
+			url: "https://github.com/DavidHDev/react-bits/blob/HEAD/LICENSE.md",
+			note: "Free in your products, commercial ones included. The components themselves may not be sold, sublicensed or redistributed.",
+		},
+		pricing: {
+			model: "freemium",
+			label: "Free; React Bits Pro is paid, yearly or one-time",
+		},
+		tags: [
+			"animation",
+			"text effects",
+			"backgrounds",
+			"landing pages",
+			"WebGL",
+		],
+		seoTitle: "React Bits: 239 Animated React Components | DesignAtlas",
+		seoDescription:
+			"See React Bits before you install it: 239 free animated React components, text effects and backgrounds, how to add one, and what its Commons Clause forbids.",
+		evidence: {
+			delivery: "https://reactbits.dev/get-started/installation",
+			styling: "https://github.com/DavidHDev/react-bits#readme",
+			base: "https://reactbits.dev/llms.txt",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "Through the shadcn MCP server",
+			llmsTxt: "https://reactbits.dev/llms.txt",
+		},
+		sourceUrl: "https://github.com/DavidHDev/react-bits",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-003",
+		slug: "animate-ui",
+		name: "Animate UI",
+		tagline:
+			"Animated replacements for Radix UI, Base UI and React Aria components, without styles.",
+		summary:
+			"Animate UI publishes the same components as Radix UI, Base UI and React Aria with Motion animations added. You install an npm package, change the import, and keep your own styles. Its CLI can rewrite the imports of a whole project.",
+		verdict:
+			"The least work if your app already uses one of the three libraries and only lacks motion. It adds the Motion package to your bundle and brings no visual style of its own.",
+		bestFor: [
+			"Apps already built on Radix UI, Base UI or React Aria",
+			"Adding motion without touching your styles",
+			"React and Vue projects",
+		],
+		notIdealFor: [
+			"Projects that need finished styling",
+			"Bundles that cannot take the Motion package",
+		],
+		kinds: ["unstyled", "animated"],
+		delivery: "package",
+		frameworks: ["React", "Vue"],
+		styling: ["Bring your own CSS"],
+		primitiveBase: ["radix-ui", "base-ui", "react-aria"],
+		installCommand: "npm install @animate-ui/react motion",
+		installNote: "all components",
+		componentCountLabel: "Three sets, one per base library",
+		homepageUrl: "https://animate-ui.com",
+		repo: "imskyleen/animate-ui",
+		license: {
+			kind: "commons-clause",
+			label: "MIT + Commons Clause",
+			url: "https://github.com/imskyleen/animate-ui/blob/HEAD/LICENSE.md",
+			note: "Free in your products, commercial ones included. The components themselves may not be sold or redistributed in their original form.",
+		},
+		pricing: {
+			model: "free",
+			label: "Free",
+		},
+		tags: ["animation", "motion", "springs", "headless", "icons"],
+		seoTitle: "Animate UI: Animated Radix, Base UI & Aria | DesignAtlas",
+		seoDescription:
+			"Animate UI adds motion to Radix UI, Base UI and React Aria components. See how it looks, how to install the npm package, its license limits and who it suits.",
+		evidence: {
+			delivery: "https://animate-ui.com/docs/installation",
+			styling: "https://animate-ui.com/docs",
+			base: "https://animate-ui.com/docs/installation",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "Through the shadcn MCP server, for icons, backgrounds and styled buttons only",
+			llmsTxt: "https://animate-ui.com/llms.txt",
+			skillInstallCmd: "npx skills add imskyleen/animate-ui",
+		},
+		sourceUrl: "https://github.com/imskyleen/animate-ui",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-004",
+		slug: "cult-ui",
+		name: "Cult UI",
+		tagline:
+			"154 animated cards, buttons and AI interface parts that extend a shadcn/ui project.",
+		summary:
+			"Cult UI is a free collection of 154 animated React components styled with Tailwind CSS. It installs through the shadcn CLI into a project that already uses shadcn/ui, and leans toward textured cards, expanding panels and AI chat parts.",
+		verdict:
+			"A good second library once shadcn/ui covers your forms and dialogs. The components have a strong look, so expect to adjust spacing and color before they match a product that has its own.",
+		bestFor: [
+			"Projects that already use shadcn/ui",
+			"AI chat and prompt interfaces",
+			"Teams that need a plain MIT license",
+		],
+		notIdealFor: [
+			"A complete set for forms, tables and dialogs",
+			"Products with a strict, quiet visual style",
+		],
+		kinds: ["animated"],
+		delivery: "source",
+		frameworks: ["React"],
+		styling: ["Tailwind CSS"],
+		primitiveBase: ["radix-ui", "base-ui"],
+		installCommand: "npx shadcn@latest add @cult-ui/halo-button",
+		installNote: "one component, here Halo Button",
+		componentCountLabel: "154 components",
+		homepageUrl: "https://www.cult-ui.com",
+		repo: "nolly-studio/cult-ui",
+		license: {
+			kind: "mit",
+			label: "MIT",
+			url: "https://github.com/nolly-studio/cult-ui/blob/HEAD/LICENSE.md",
+		},
+		pricing: {
+			model: "free",
+			label: "Free; AI SDK Agents is a separate paid product",
+		},
+		tags: ["animation", "AI interfaces", "cards", "blocks", "registry"],
+		seoTitle: "Cult UI: 154 Animated shadcn Components | DesignAtlas",
+		seoDescription:
+			"See what Cult UI looks like: 154 free MIT animated React components for shadcn/ui projects, with the install command, base libraries and who it suits.",
+		evidence: {
+			delivery: "https://www.cult-ui.com/docs/installation",
+			styling: "https://www.cult-ui.com/docs",
+			base: "https://www.cult-ui.com/r/registry.json",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "Through the shadcn MCP server",
+			llmsTxt: "https://www.cult-ui.com/llms.txt",
+		},
+		sourceUrl: "https://github.com/nolly-studio/cult-ui",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-005",
+		slug: "beui",
+		name: "beUI",
+		tagline:
+			"Animated components for React, with a companion set for React Native.",
+		summary:
+			"beUI is an MIT collection of 246 installable items for the web, including blocks and interface sounds, plus a separate React Native library. You copy the source in with the shadcn CLI on the web and with beUI's own CLI on mobile.",
+		verdict:
+			"One of the few animated sets that covers both the web and React Native. The two are separate code bases, so check that the component you want exists in both before you plan around it.",
+		bestFor: [
+			"Teams that ship React and React Native",
+			"Animated toasts, cards and small interactions",
+			"Coding agents that use a hosted MCP server",
+		],
+		notIdealFor: [
+			"A small, tightly edited core set",
+			"Teams that need published accessibility test results",
+		],
+		kinds: ["animated"],
+		delivery: "source",
+		frameworks: ["React", "React Native"],
+		styling: ["Tailwind CSS"],
+		primitiveBase: [],
+		installCommand: "npx shadcn@latest add @beui/animated-toast-stack",
+		installNote: "one component, here Toast Stack",
+		componentCountLabel: "246 web items, plus React Native",
+		homepageUrl: "https://beui.dev",
+		repo: "starc007/ui-components",
+		license: {
+			kind: "mit",
+			label: "MIT",
+			url: "https://github.com/starc007/ui-components/blob/HEAD/LICENSE",
+		},
+		pricing: {
+			model: "freemium",
+			label: "Free; beUI Pro is paid, yearly or lifetime",
+		},
+		tags: ["animation", "mobile", "cross-platform", "charts", "sounds"],
+		seoTitle: "beUI: Animated React & React Native UI | DesignAtlas",
+		seoDescription:
+			"See what beUI looks like: MIT animated components for React and a companion React Native library, with install commands, MCP server and what Pro adds.",
+		evidence: {
+			delivery: "https://beui.dev/llms.txt",
+			styling: "https://beui.dev/docs/theme",
+			base: "https://github.com/starc007/ui-components/blob/main/package.json",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "Hosted server at mcp.beui.dev/mcp",
+			llmsTxt: "https://beui.dev/llms.txt",
+			skillInstallCmd: "npx skills add starc007/ui-components --skill beui",
+		},
+		sourceUrl: "https://github.com/starc007/ui-components",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-006",
+		slug: "obsidian-ui",
+		name: "ObsidianUI",
+		tagline: "13 animated React components and blocks for marketing pages.",
+		summary:
+			"ObsidianUI is a small MIT collection of animated React components and page blocks, 13 of them documented. The shadcn CLI copies them into your project as Tailwind CSS source, and Radix UI covers the supporting parts underneath.",
+		verdict:
+			"Small enough to look through in a few minutes, which suits a single marketing page. Use a full component set next to it for forms, dialogs and everything else.",
+		bestFor: [
+			"Marketing pages that need one or two animated parts",
+			"Projects already set up with the shadcn CLI",
+		],
+		notIdealFor: [
+			"A complete set for a product interface",
+			"Teams that need a large, long-running project",
+		],
+		kinds: ["animated"],
+		delivery: "source",
+		frameworks: ["React"],
+		styling: ["Tailwind CSS"],
+		primitiveBase: ["radix-ui"],
+		installCommand:
+			'npx shadcn@latest add "https://www.obsidianui.dev/r/hover-img.json"',
+		installNote: "one component, here Hover Image",
+		componentCountLabel: "13 documented components",
+		homepageUrl: "https://www.obsidianui.dev",
+		repo: "Atharvsinh-codez/ObsidianUI",
+		license: {
+			kind: "mit",
+			label: "MIT",
+			url: "https://github.com/Atharvsinh-codez/ObsidianUI/blob/HEAD/LICENSE",
+		},
+		pricing: {
+			model: "free",
+			label: "Free and open source",
+		},
+		tags: ["animation", "marketing pages", "blocks", "registry", "Obsidian UI"],
+		seoTitle: "ObsidianUI: Animated React Components | DesignAtlas",
+		seoDescription:
+			"See what ObsidianUI looks like: 13 documented animated React components and blocks under MIT, how the shadcn CLI adds them and who the set suits.",
+		evidence: {
+			delivery: "https://github.com/Atharvsinh-codez/ObsidianUI#readme",
+			styling: "https://www.obsidianui.dev/components",
+			base: "https://github.com/Atharvsinh-codez/ObsidianUI/blob/main/package.json",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "Local server, run from a clone of the repository",
+			llmsTxt: "https://www.obsidianui.dev/llms.txt",
+		},
+		sourceUrl: "https://github.com/Atharvsinh-codez/ObsidianUI",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-007",
+		slug: "boardui",
+		name: "BoardUI",
+		tagline:
+			"React components for dashboards and AI chat, styled and built on React Aria.",
+		summary:
+			"BoardUI is a styled React and Tailwind CSS set for dashboards and AI interfaces, built on React Aria. It counts 105 components across the free and Pro tiers, among them tables, charts and an app shell, and its CLI copies the source into your project.",
+		verdict:
+			"Strong for admin and analytics screens, where few copy-in sets offer tables, charts and navigation in one style. Check first which tier your charts are in: two of the 19 chart cards are free.",
+		bestFor: [
+			"Dashboards, admin panels and analytics screens",
+			"Products that need tables and charts in one style",
+			"Keyboard and screen reader support from React Aria",
+		],
+		notIdealFor: ["Marketing pages", "Teams that need every chart for free"],
+		kinds: ["full-set"],
+		delivery: "source",
+		frameworks: ["React"],
+		styling: ["Tailwind CSS"],
+		primitiveBase: ["react-aria"],
+		installCommand: "npx boardui@latest init",
+		installNote: "to set up your project",
+		componentCountLabel: "105 components, free and Pro",
+		homepageUrl: "https://www.boardui.com",
+		repo: "BoardUI/boardui",
+		license: {
+			kind: "mit",
+			label: "MIT, paid Pro license",
+			url: "https://github.com/BoardUI/boardui/blob/HEAD/LICENSE",
+			note: "The free tier is MIT. Seventeen of the 19 chart cards, several agent components and most page templates need a Pro license.",
+		},
+		pricing: {
+			model: "freemium",
+			label: "Free tier; Pro is a one-time purchase from $179",
+		},
+		tags: ["dashboards", "data tables", "charts", "SaaS", "AI interfaces"],
+		affiliate: {
+			program: "BoardUI runs an affiliate program",
+			url: "https://www.boardui.com/pricing",
+			disclosure:
+				"This is a plain link with no referral code, and DesignAtlas earns nothing from it. The program has no influence on what we write.",
+		},
+		seoTitle: "BoardUI: React Dashboard Components | DesignAtlas",
+		seoDescription:
+			"See what BoardUI looks like: React Aria dashboard components with tables and charts, how the CLI installs them, and what the free tier leaves to Pro.",
+		evidence: {
+			delivery: "https://www.boardui.com/docs/introduction",
+			styling: "https://www.boardui.com/llms.txt",
+			base: "https://www.boardui.com/docs/introduction",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "Local and hosted servers",
+			llmsTxt: "https://www.boardui.com/llms.txt",
+			skillInstallCmd: "npx boardui@latest skill",
+		},
+		sourceUrl: "https://github.com/BoardUI/boardui",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-008",
+		slug: "bencho",
+		name: "Bencho",
+		tagline:
+			"Playful interactive React blocks with matching interface sounds. 44 are free.",
+		summary:
+			"Bencho makes small interactive React blocks, such as like buttons, sliders and card stacks, with interface sounds to match. The public repository has 44 blocks and 30 sounds in plain CSS that you copy in; the rest needs Bencho Pro.",
+		verdict:
+			"Worth a look for the one moment in an app that should feel fun to press. The look is playful and complete, so it stands out next to a plain design system.",
+		bestFor: [
+			"Playful details in consumer apps",
+			"Projects that use plain CSS instead of Tailwind",
+			"Buttons and controls with sound",
+		],
+		notIdealFor: [
+			"Forms, tables and dense product screens",
+			"Agent access on the free tier",
+		],
+		kinds: ["animated"],
+		delivery: "source",
+		frameworks: ["React"],
+		styling: ["Plain CSS"],
+		primitiveBase: [],
+		installCommand: "npx shadcn@latest add https://bencho.dev/r/like.json",
+		installNote: "one block, here Like",
+		componentCountLabel: "44 free blocks, 210+ with Pro",
+		homepageUrl: "https://bencho.dev",
+		repo: "cabralorenzo/bencho",
+		license: {
+			kind: "mit",
+			label: "MIT, paid Pro license",
+			url: "https://github.com/cabralorenzo/bencho/blob/HEAD/LICENSE",
+			note: "MIT covers the 44 blocks and 30 sounds in the public repository, without Bencho branding and demo photos. Pro blocks have their own license.",
+		},
+		pricing: {
+			model: "freemium",
+			label: "Free part; Bencho Pro is paid, yearly or one-time",
+		},
+		tags: ["animation", "micro-interactions", "sounds", "blocks"],
+		seoTitle: "Bencho: Interactive React Blocks & Sounds | DesignAtlas",
+		seoDescription:
+			"See what Bencho looks like: 44 free interactive React blocks and 30 interface sounds, how to add one, and what the paid Pro tier and its license cover.",
+		evidence: {
+			delivery: "https://bencho.dev/docs",
+			styling: "https://github.com/cabralorenzo/bencho#readme",
+			base: "https://bencho.dev/llms.txt",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "Bencho MCP server, Pro only",
+			llmsTxt: "https://bencho.dev/llms.txt",
+			skill: "Bencho Skill, Pro only",
+		},
+		sourceUrl: "https://github.com/cabralorenzo/bencho",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-009",
+		slug: "transitions-dev",
+		name: "Transitions.dev",
+		tagline:
+			"66 ready-made UI transitions to paste into any project. 51 are free.",
+		summary:
+			"Transitions.dev is a library of 66 small interface transitions, such as a card that resizes or an icon that changes state. You copy the CSS, or CSS with a little JavaScript, into React or plain HTML. 51 are free and 15 need a Pro plan.",
+		verdict:
+			"Useful when your components are fine and only the changes between states feel abrupt. It is not a component library: you bring the markup and it supplies the movement.",
+		bestFor: [
+			"Adding motion to components you already have",
+			"Projects without React",
+			"Polishing open, close and resize states",
+		],
+		notIdealFor: [
+			"Projects that still need the components",
+			"Repackaging the transitions as your own library",
+		],
+		kinds: ["css-transitions"],
+		delivery: "source",
+		frameworks: ["React", "HTML"],
+		styling: ["Plain CSS"],
+		primitiveBase: [],
+		installCommand: "npx transitions-dev add card-resize",
+		installNote: "one transition, here Card resize",
+		componentCountLabel: "66 transitions, 51 free",
+		homepageUrl: "https://transitions.dev",
+		repo: "Jakubantalik/transitions.dev",
+		license: {
+			kind: "source-available",
+			label: "Source-available",
+			url: "https://github.com/Jakubantalik/transitions.dev/blob/HEAD/LICENSE",
+			note: "Free in your products, commercial ones included. The transitions may not be redistributed as a library. The CLI and agent tools are MIT.",
+		},
+		pricing: {
+			model: "freemium",
+			label: "51 transitions free; the other 15 need a paid plan",
+		},
+		tags: ["CSS", "transitions", "animation", "motion"],
+		seoTitle: "Transitions.dev: 66 CSS UI Transitions | DesignAtlas",
+		seoDescription:
+			"See Transitions.dev in motion: 66 interface transitions for React or plain HTML, 51 of them free, with the install command, license limits and who it suits.",
+		evidence: {
+			delivery:
+				"https://github.com/Jakubantalik/transitions.dev/blob/main/cli/README.md",
+			styling: "https://github.com/Jakubantalik/transitions.dev#readme",
+			base: "https://github.com/Jakubantalik/transitions.dev/blob/main/cli/package.json",
+		},
+		aiReadiness: {
+			shadcnCli: false,
+			mcp: "Transitions MCP server, paid plans only",
+			llmsTxt: null,
+			skillInstallCmd: "npx skills add Jakubantalik/transitions.dev",
+		},
+		sourceUrl: "https://github.com/Jakubantalik/transitions.dev",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-010",
+		slug: "base-ui",
+		name: "Base UI",
+		tagline:
+			"Unstyled React components from the people behind Radix, Floating UI and Material UI.",
+		summary:
+			"Base UI is an npm package of accessible React components that ship without any styles. It handles focus, keyboard input and positioning for dialogs, menus, comboboxes and similar parts, and you write the CSS. shadcn/ui uses it as its default base.",
+		verdict:
+			"A good base for a design system of your own, and it includes a combobox. Plan the time to style every state yourself, or start from shadcn/ui, which has done that already.",
+		bestFor: [
+			"Design systems with their own look",
+			"Dialogs, menus and comboboxes that must be accessible",
+			"Any styling method, from Tailwind to CSS Modules",
+		],
+		notIdealFor: ["Projects that need finished styling", "Quick prototypes"],
+		kinds: ["unstyled"],
+		delivery: "package",
+		frameworks: ["React"],
+		styling: ["Bring your own CSS"],
+		primitiveBase: [],
+		installCommand: "npm i @base-ui/react",
+		installNote: "all components",
+		componentCountLabel: "39 components",
+		homepageUrl: "https://base-ui.com",
+		repo: "mui/base-ui",
+		license: {
+			kind: "mit",
+			label: "MIT",
+			url: "https://github.com/mui/base-ui/blob/HEAD/LICENSE",
+		},
+		pricing: {
+			model: "free",
+			label: "Free and open source",
+		},
+		tags: ["accessibility", "primitives", "headless", "design systems", "MUI"],
+		seoTitle: "Base UI: Unstyled React Components | DesignAtlas",
+		seoDescription:
+			"What Base UI gives you: unstyled, accessible React components in one MIT npm package, which libraries are built on it, and when to pick a styled set.",
+		evidence: {
+			delivery: "https://base-ui.com/react/overview/quick-start",
+			styling: "https://base-ui.com/react/overview/about",
+			base: "https://github.com/mui/base-ui/blob/master/packages/react/package.json",
+		},
+		aiReadiness: {
+			shadcnCli: false,
+			mcp: null,
+			llmsTxt: "https://base-ui.com/llms.txt",
+		},
+		sourceUrl: "https://github.com/mui/base-ui",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-011",
+		slug: "heroui",
+		name: "HeroUI",
+		tagline:
+			"Styled React components on Tailwind CSS v4 and React Aria, installed from npm.",
+		summary:
+			"HeroUI, formerly NextUI, is a styled React component set built on Tailwind CSS v4 and React Aria. It has more than 75 web components with themes and dark mode, and you install and update it as npm packages. React Native has its own package.",
+		verdict:
+			"Pick it when you want finished components and updates through npm. You theme it with CSS variables instead of editing the source, so check that its rounded look is close to yours.",
+		bestFor: [
+			"Products that want a finished look on day one",
+			"Updates through npm instead of copied files",
+			"Keyboard and screen reader support from React Aria",
+		],
+		notIdealFor: [
+			"Teams that want to edit the component source",
+			"Projects without Tailwind CSS v4",
+		],
+		kinds: ["full-set"],
+		delivery: "package",
+		frameworks: ["React"],
+		styling: ["Tailwind CSS"],
+		primitiveBase: ["react-aria"],
+		installCommand: "npm i @heroui/styles @heroui/react",
+		installNote: "all components",
+		componentCountLabel: "75+ components",
+		homepageUrl: "https://heroui.com",
+		repo: "heroui-inc/heroui",
+		license: {
+			kind: "apache-2.0",
+			label: "Apache-2.0",
+			url: "https://github.com/heroui-inc/heroui/blob/HEAD/LICENSE",
+			note: "Covers the open-source packages. HeroUI Pro has its own license.",
+		},
+		pricing: {
+			model: "freemium",
+			label: "Free; HeroUI Pro is paid, from $299",
+		},
+		tags: ["NextUI", "theming", "component kit", "dark mode"],
+		seoTitle: "HeroUI (NextUI): Styled React Components | DesignAtlas",
+		seoDescription:
+			"See what HeroUI, formerly NextUI, looks like: styled React components on Tailwind CSS v4 and React Aria, installed from npm, with license and Pro notes.",
+		evidence: {
+			delivery: "https://heroui.com/docs/react/getting-started",
+			styling: "https://heroui.com/docs/react/getting-started",
+			base: "https://heroui.com/docs/react/getting-started",
+		},
+		aiReadiness: {
+			shadcnCli: false,
+			mcp: "@heroui/react-mcp package",
+			llmsTxt: "https://heroui.com/llms.txt",
+			skillInstallCmd: "npx skills add heroui-inc/heroui",
+		},
+		sourceUrl: "https://github.com/heroui-inc/heroui",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-012",
+		slug: "ant-design",
+		name: "Ant Design",
+		tagline:
+			"A complete React set for data-heavy business apps, themed with design tokens.",
+		summary:
+			"Ant Design is a styled React component set for business software, installed from npm. It covers complex tables, long forms, trees, date pickers and page layouts, and you change its look through design tokens instead of editing the components.",
+		verdict:
+			"Hard to beat for internal tools and admin systems, where table and form features matter more than a custom look. It is recognizable, and moving it far from its default style takes real work.",
+		bestFor: [
+			"Admin systems and internal tools",
+			"Complex tables, trees and long forms",
+			"Large teams that share one look",
+		],
+		notIdealFor: [
+			"Brands that need a look of their own",
+			"Projects styled with Tailwind CSS",
+		],
+		kinds: ["full-set"],
+		delivery: "package",
+		frameworks: ["React"],
+		styling: ["CSS-in-JS"],
+		primitiveBase: [],
+		installCommand: "npm install antd",
+		installNote: "all components",
+		componentCountLabel: "73 components",
+		homepageUrl: "https://ant.design",
+		repo: "ant-design/ant-design",
+		license: {
+			kind: "mit",
+			label: "MIT",
+			url: "https://github.com/ant-design/ant-design/blob/HEAD/LICENSE",
+		},
+		pricing: {
+			model: "free",
+			label: "Free and open source",
+		},
+		tags: ["enterprise", "admin", "data tables", "forms", "antd"],
+		seoTitle: "Ant Design: React UI for Business Apps | DesignAtlas",
+		seoDescription:
+			"See what Ant Design looks like: a complete MIT React component set for tables, forms and admin apps, with the npm install, theming notes and who it suits.",
+		evidence: {
+			delivery: "https://ant.design/docs/react/getting-started",
+			styling: "https://ant.design/docs/react/customize-theme",
+			base: "https://github.com/ant-design/ant-design/blob/master/package.json",
+		},
+		aiReadiness: {
+			shadcnCli: false,
+			mcp: "antd mcp, from @ant-design/cli",
+			llmsTxt: "https://ant.design/llms.txt",
+			skillInstallCmd: "npx skills add ant-design/ant-design-cli",
+		},
+		sourceUrl: "https://github.com/ant-design/ant-design",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-013",
+		slug: "rare-ui",
+		name: "Rare UI",
+		tagline:
+			"36 springy, frosted React components, including a set for AI voice and chat.",
+		summary:
+			"Rare UI is a free collection of 36 animated React components, from folders and sidebars to a set for AI apps with orbs and prompt boxes. The shadcn CLI copies each one in as Tailwind CSS source, and nearly all of them use Motion.",
+		verdict:
+			"Pretty, detailed parts for an app that wants a soft, tactile feel. Read the license before you ship: it asks for a visible credit link to rareui.com.",
+		bestFor: [
+			"AI voice and chat interfaces",
+			"Soft, tactile details in consumer apps",
+			"Projects already set up with the shadcn CLI",
+		],
+		notIdealFor: [
+			"Products that cannot show a credit link",
+			"Selling or repackaging the components",
+		],
+		kinds: ["animated"],
+		delivery: "source",
+		frameworks: ["React"],
+		styling: ["Tailwind CSS"],
+		primitiveBase: [],
+		installCommand: "npx shadcn@latest add swamimalode07/rare-ui/fluid-orb",
+		installNote: "one component, here Fluid Orb",
+		componentCountLabel: "36 components",
+		homepageUrl: "https://www.rareui.com",
+		repo: "swamimalode07/rare-ui",
+		license: {
+			kind: "commons-clause",
+			label: "MIT + Commons Clause + Attribution",
+			url: "https://github.com/swamimalode07/rare-ui/blob/HEAD/LICENSE",
+			note: "Free in your products, with a visible credit link to rareui.com. The components themselves may not be sold or redistributed.",
+		},
+		pricing: {
+			model: "free",
+			label: "Free, with a credit link",
+		},
+		tags: ["animation", "AI interfaces", "motion", "registry"],
+		seoTitle: "Rare UI: 36 Animated React Components | DesignAtlas",
+		seoDescription:
+			"See what Rare UI looks like: 36 free animated React components with a set for AI voice and chat, the install command, and its credit link requirement.",
+		evidence: {
+			delivery: "https://github.com/swamimalode07/rare-ui/blob/main/README.md",
+			styling:
+				"https://github.com/swamimalode07/rare-ui/blob/main/app/llms.txt/route.ts",
+			base: "https://github.com/swamimalode07/rare-ui/blob/main/registry.json",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "Through the shadcn MCP server",
+			llmsTxt: "https://rareui.com/llms.txt",
+		},
+		sourceUrl: "https://github.com/swamimalode07/rare-ui",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-014",
+		slug: "radix-primitives",
+		name: "Radix Primitives",
+		tagline:
+			"Unstyled, accessible React components such as Dialog, Select and Tooltip.",
+		summary:
+			"Radix Primitives is an MIT library of 30 documented React components, such as Dialog, Select and Tooltip, that ship without styles. It handles ARIA attributes, focus and keyboard navigation, and installs as one package or one package per component.",
+		verdict:
+			"A solid base when you write your own CSS and need dialogs, menus and popovers that handle focus correctly. Look at React Aria or Base UI if you need a combobox, because Radix has none.",
+		bestFor: [
+			"Design systems with their own look",
+			"Adding a single part, such as Dialog, to an app",
+			"Working underneath shadcn/ui",
+		],
+		notIdealFor: [
+			"Projects that need finished styling",
+			"Comboboxes and date pickers: it has neither",
+		],
+		kinds: ["unstyled"],
+		delivery: "package",
+		frameworks: ["React"],
+		styling: ["Bring your own CSS"],
+		primitiveBase: [],
+		installCommand: "npm install radix-ui",
+		installNote: "all components",
+		componentCountLabel: "30 components",
+		homepageUrl: "https://www.radix-ui.com/primitives",
+		repo: "radix-ui/primitives",
+		license: {
+			kind: "mit",
+			label: "MIT",
+			url: "https://github.com/radix-ui/primitives/blob/HEAD/LICENSE",
+		},
+		pricing: {
+			model: "free",
+			label: "Free and open source",
+		},
+		tags: [
+			"accessibility",
+			"primitives",
+			"headless",
+			"design systems",
+			"Radix UI",
+		],
+		seoTitle: "Radix Primitives: Unstyled React UI | DesignAtlas",
+		seoDescription:
+			"What Radix Primitives gives you: 30 unstyled, accessible MIT React components, how the npm package installs, which libraries use it and what is missing.",
+		evidence: {
+			delivery:
+				"https://www.radix-ui.com/primitives/docs/overview/getting-started",
+			styling: "https://www.radix-ui.com/primitives/docs/overview/introduction",
+			base: "https://github.com/radix-ui/primitives/blob/main/packages/react/radix-ui/package.json",
+		},
+		aiReadiness: {
+			shadcnCli: false,
+			mcp: null,
+			llmsTxt: null,
+		},
+		sourceUrl: "https://github.com/radix-ui/primitives",
+		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-015",
+		slug: "react-aria",
+		name: "React Aria",
+		tagline:
+			"Adobe's 50+ unstyled React components, with accessibility and translations built in.",
+		summary:
+			"React Aria is an Apache-2.0 library from Adobe with over 50 React components that include behavior, accessibility and internationalization but no styles. You install the npm package and style it yourself, or start from its CSS and Tailwind examples.",
+		verdict:
+			"Pick it when keyboard, touch, screen reader and multi-language support matter and you have your own design. Expect to put each component together from parts.",
+		bestFor: [
+			"Design systems with their own look",
+			"Apps in many languages, right-to-left included",
+			"Date pickers, tables, drag and drop, color pickers",
+		],
+		notIdealFor: [
+			"Projects that need finished styling",
+			"Small sites with a few buttons and links",
+		],
+		kinds: ["unstyled"],
+		delivery: "package",
+		frameworks: ["React"],
+		styling: ["Bring your own CSS"],
+		primitiveBase: [],
+		installCommand: "npm install react-aria-components",
+		installNote: "all components",
+		componentCountLabel: "50+ components",
+		homepageUrl: "https://react-aria.adobe.com",
+		repo: "adobe/react-spectrum",
+		license: {
+			kind: "apache-2.0",
+			label: "Apache-2.0",
+			url: "https://github.com/adobe/react-spectrum/blob/HEAD/LICENSE",
+		},
+		pricing: {
+			model: "free",
+			label: "Free and open source",
+		},
+		tags: [
+			"accessibility",
+			"primitives",
+			"headless",
+			"internationalization",
+			"Adobe",
+		],
+		seoTitle: "React Aria: Accessible React UI by Adobe | DesignAtlas",
+		seoDescription:
+			"What React Aria gives you: 50+ unstyled React components from Adobe with accessibility and i18n built in, the npm install and which libraries build on it.",
+		evidence: {
+			delivery: "https://react-aria.adobe.com/getting-started",
+			styling: "https://react-aria.adobe.com/getting-started",
+			base: "https://github.com/adobe/react-spectrum/blob/main/packages/react-aria-components/package.json",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "@react-aria/mcp package",
+			llmsTxt: "https://react-aria.adobe.com/llms.txt",
+			skillInstallCmd: "npx skills add https://react-aria.adobe.com",
+		},
+		sourceUrl: "https://github.com/adobe/react-spectrum",
+		checkedAt: "2026-12-23",
+	},
+];
