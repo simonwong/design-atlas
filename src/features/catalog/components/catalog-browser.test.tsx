@@ -49,14 +49,14 @@ describe(CatalogBrowser, () => {
 			"Remove filter Install a package"
 		);
 		click("Remove filter Install a package");
-		expect(document.activeElement?.textContent).toBe("15 libraries");
+		expect(document.activeElement?.textContent).toBe("16 libraries");
 	});
 
 	it("moves focus to the result count after clearing all filters", () => {
 		render(<Harness initial={{ license: "mit" }} />);
 		click("Clear all filters");
 		expect(document.activeElement?.tagName).toBe("H2");
-		expect(document.activeElement?.textContent).toBe("15 libraries");
+		expect(document.activeElement?.textContent).toBe("16 libraries");
 	});
 
 	it("keeps focus on the page when leaving an empty result", () => {

@@ -50,7 +50,7 @@ function textOf(entry: CatalogEntry): string {
 const byName = catalogEntries.map((entry) => [entry.name, entry] as const);
 
 describe("catalog data", () => {
-	it("holds 15 libraries, 4 skills and 6 inspiration sources with permanent IDs", () => {
+	it("holds 16 libraries, 4 skills and 6 inspiration sources with permanent IDs", () => {
 		const ids = catalogEntries.map(({ id, slug }) => `${id} ${slug}`);
 		// The data is in display order.
 		expect(new Set(ids)).toStrictEqual(
@@ -70,6 +70,7 @@ describe("catalog data", () => {
 				"C-013 rare-ui",
 				"C-014 radix-primitives",
 				"C-015 react-aria",
+				"C-016 gelatin-ui",
 				"S-001 ui-ux-pro-max",
 				"S-002 emilkowalski-skills",
 				"S-003 taste-skill",
@@ -143,6 +144,7 @@ describe("licenses", () => {
 			["transitions-dev", "Source-available"],
 			["animate-ui", "MIT + Commons Clause"],
 			["rare-ui", "MIT + Commons Clause + Attribution"],
+			["gelatin-ui", "MIT + Commons Clause"],
 		]);
 	});
 
@@ -213,9 +215,9 @@ describe("facts and helpers", () => {
 		expect(starredRepos.every(({ stars }) => stars > 0)).toBeTruthy();
 	});
 
-	it("lists 3 indexes and 25 entry pages for the sitemap", () => {
+	it("lists 3 indexes and 26 entry pages for the sitemap", () => {
 		const entries = getCatalogSitemapEntries();
-		expect(entries).toHaveLength(28);
+		expect(entries).toHaveLength(29);
 		expect(
 			entries.every(({ lastmod }) => /^2026-\d{2}-\d{2}$/u.test(lastmod ?? ""))
 		).toBeTruthy();

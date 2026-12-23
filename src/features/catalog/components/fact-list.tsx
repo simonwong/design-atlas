@@ -44,11 +44,15 @@ function FactValue({ fact }: { fact: Fact }) {
 	return links.map(({ label, path }, index) => {
 		const isLast = index === links.length - 1;
 		return (
-			<Fragment key={path}>
+			<Fragment key={label}>
 				<span className="whitespace-nowrap">
-					<Link className={bodyLinkClass} to={path}>
-						{label}
-					</Link>
+					{path ? (
+						<Link className={bodyLinkClass} to={path}>
+							{label}
+						</Link>
+					) : (
+						label
+					)}
 					{isLast ? <SourceArrow {...fact} /> : ","}
 				</span>
 				{/* Outside the span, so that a line can end here. */}

@@ -1,6 +1,6 @@
 import type { ComponentLibraryInput } from "../schemas";
 
-// Component libraries, C-001 to C-015. IDs and slugs are permanent.
+// Component libraries, C-001 to C-016. IDs and slugs are permanent.
 export const componentInputs: readonly ComponentLibraryInput[] = [
 	{
 		type: "component",
@@ -877,5 +877,63 @@ export const componentInputs: readonly ComponentLibraryInput[] = [
 		},
 		sourceUrl: "https://github.com/adobe/react-spectrum",
 		checkedAt: "2026-12-23",
+	},
+	{
+		type: "component",
+		id: "C-016",
+		slug: "gelatin-ui",
+		name: "Gelatin UI",
+		tagline:
+			"599 React components, from form fields to animated showpieces. 309 are free.",
+		summary:
+			"Gelatin UI is a styled React set built on UI SDK and Tailwind CSS 4. It covers forms, menus, charts and tables, plus animated pieces such as rolling dice, event badges and WebGL backgrounds. The shadcn CLI copies the source into your project.",
+		verdict:
+			"One of the widest sets here, and the free part covers everyday product screens. Check the tier of what caught your eye: many showpieces, the data grid and most charts need Pro. UI SDK underneath is still a beta.",
+		bestFor: [
+			"Forms, menus and showpieces in one style",
+			"Projects already set up with the shadcn CLI",
+			"Agents that find and install components over MCP",
+		],
+		notIdealFor: [
+			"Projects without Tailwind CSS 4",
+			"Selling or repackaging the components",
+			"Teams that avoid beta dependencies",
+		],
+		kinds: ["full-set"],
+		delivery: "source",
+		frameworks: ["React"],
+		styling: ["Tailwind CSS"],
+		primitiveBase: ["ui-sdk"],
+		installCommand: "npx shadcn@latest add @gelatin-ui/button",
+		installNote: "Button, once its registry is added",
+		componentCountLabel: "309 free components, 599 with Pro",
+		homepageUrl: "https://gelatinui.com",
+		license: {
+			kind: "commons-clause",
+			label: "MIT + Commons Clause",
+			url: "https://gelatinui.com/license",
+			note: "Free in your products and client work. The components themselves may not be sold, and Pro components have their own license.",
+		},
+		pricing: {
+			model: "freemium",
+			label: "Free part; Pro is a one-time purchase from $79",
+		},
+		tags: ["registry", "forms", "charts", "animation", "WebGL", "blocks"],
+		seoTitle: "Gelatin UI: React Components for shadcn | DesignAtlas",
+		seoDescription:
+			"See what Gelatin UI looks like: 599 React components on UI SDK, how the shadcn CLI installs them, which 309 are free, and what its Commons Clause forbids.",
+		evidence: {
+			delivery: "https://gelatinui.com/docs/install",
+			styling: "https://gelatinui.com/docs/install",
+			base: "https://gelatinui.com/docs/install",
+		},
+		aiReadiness: {
+			shadcnCli: true,
+			mcp: "Hosted server",
+			llmsTxt: "https://gelatinui.com/llms.txt",
+			skillInstallCmd: "npx skills add https://gelatinui.com",
+		},
+		sourceUrl: "https://gelatinui.com/docs",
+		checkedAt: "2026-12-24",
 	},
 ];

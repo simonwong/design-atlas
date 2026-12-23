@@ -64,6 +64,11 @@ describe(filterEntries, () => {
 		expect(slugs({ type: "animated" })).toContain("animate-ui");
 	});
 
+	it("finds a library by a base the atlas has no page for", () => {
+		expect(slugs({ base: "ui-sdk" })).toStrictEqual(["gelatin-ui"]);
+		expect(slugs({ base: "none" })).not.toContain("gelatin-ui");
+	});
+
 	it("combines facets with AND", () => {
 		const both = slugs({ delivery: "package", license: "apache-2.0" });
 		expect(both).toStrictEqual(["heroui", "react-aria"]);
@@ -87,8 +92,8 @@ describe(filterEntries, () => {
 		const total = (["component", "skill", "inspiration"] as const).map(
 			(type) => filterEntries(type, {}).length
 		);
-		expect(total).toStrictEqual([15, 4, 6]);
-		expect(catalogEntries).toHaveLength(25);
+		expect(total).toStrictEqual([16, 4, 6]);
+		expect(catalogEntries).toHaveLength(26);
 	});
 });
 

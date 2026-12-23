@@ -35,6 +35,7 @@ export const PRIMITIVE_LABELS = {
 	"radix-ui": "Radix UI",
 	"base-ui": "Base UI",
 	"react-aria": "React Aria",
+	"ui-sdk": "UI SDK",
 } as const satisfies Record<PrimitiveBase, string>;
 
 export function kindLabel({ kinds }: Pick<ComponentLibrary, "kinds">): string {
@@ -70,8 +71,8 @@ export function cardFacts(entry: CatalogEntry): string[] {
 export interface Fact {
 	label: string;
 	value: string;
-	// Pages of the atlas that replace the plain value.
-	links?: readonly { label: string; path: string }[];
+	// Names that replace the plain value, linked when the atlas has a page.
+	links?: readonly { label: string; path?: string }[];
 	// The upstream page the value was read from.
 	sourceUrl?: string;
 	note?: string;

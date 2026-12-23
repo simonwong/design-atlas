@@ -314,5 +314,28 @@
 			},
 			"clip": true
 		}
+	],
+	"gelatin-ui": [
+		{
+			"name": "showcase",
+			"title": "Showcase components, most of them part of Pro",
+			"sourceUrl": "https://gelatinui.com/showcase",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 3000
+			},
+			"clip": true
+		},
+		{
+			"name": "dashboard",
+			"title": "Dashboard block, part of Pro",
+			"sourceUrl": "https://gelatinui.com/blocks/dashboard-01",
+			"capturedOn": "2026-12-23",
+			"viewport": {
+				"width": 1280,
+				"height": 1300
+			}
+		}
 	]
 }

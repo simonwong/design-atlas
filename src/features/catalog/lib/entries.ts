@@ -64,15 +64,18 @@ export function getInspirationSource(
 	return inspirationSources.find((entry) => entry.slug === slug);
 }
 
-// Page of the atlas for each library that others are built on.
+// Page of the atlas for each library that others are built on. UI SDK, a beta,
+// has none.
 const BASE_SLUGS = {
 	"radix-ui": "radix-primitives",
 	"base-ui": "base-ui",
 	"react-aria": "react-aria",
-} as const satisfies Record<PrimitiveBase, string>;
+	"ui-sdk": undefined,
+} as const satisfies Record<PrimitiveBase, string | undefined>;
 
-export function baseLibraryPath(base: PrimitiveBase): string {
-	return `${DETAIL_PREFIX.component}/${BASE_SLUGS[base]}`;
+export function baseLibraryPath(base: PrimitiveBase): string | undefined {
+	const slug = BASE_SLUGS[base];
+	return slug ? `${DETAIL_PREFIX.component}/${slug}` : undefined;
 }
 
 export function librariesBuiltOn(slug: string): ComponentLibrary[] {

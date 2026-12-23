@@ -10,7 +10,12 @@ export const libraryKinds = [
 ] as const;
 // How the code gets into a project.
 export const deliveryModels = ["source", "package"] as const;
-export const primitiveBases = ["radix-ui", "base-ui", "react-aria"] as const;
+export const primitiveBases = [
+	"radix-ui",
+	"base-ui",
+	"react-aria",
+	"ui-sdk",
+] as const;
 export const licenseKinds = [
 	"mit",
 	"apache-2.0",

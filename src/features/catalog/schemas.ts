@@ -88,7 +88,7 @@ export const componentLibrarySchema = z.object({
 			z.enum(["Tailwind CSS", "Plain CSS", "CSS-in-JS", "Bring your own CSS"])
 		)
 		.min(1),
-	// Other libraries of the atlas it is built on; empty when it uses none.
+	// Unstyled libraries it is built on; empty when it uses none.
 	primitiveBase: z.array(z.enum(primitiveBases)),
 	installCommand: z.string().min(1),
 	// What the command brings in, e.g. "one component, here SplitText".
