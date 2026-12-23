@@ -1,0 +1,18 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.nitro
+.tanstack
+# Build output and local dev state; generated Worker types are committed.
+.cloudflare/*
+!.cloudflare/types/
+.dev.vars*
+.wrangler
+.output
+.vinxi
+__unconfig*
+
+.claude/settings.local.json

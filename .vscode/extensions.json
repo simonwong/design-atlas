@@ -1,0 +1,8 @@
+{
+	"recommendations": [
+		"oxc.oxc-vscode",
+		"bradlc.vscode-tailwindcss",
+		"editorconfig.editorconfig"
+	],
+	"unwantedRecommendations": ["biomejs.biome", "esbenp.prettier-vscode"]
+}

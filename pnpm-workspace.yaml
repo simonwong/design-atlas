@@ -1,0 +1,12 @@
+# pnpm settings (pnpm 10 ignores the "pnpm" field in package.json).
+# Dependencies allowed to run install scripts.
+onlyBuiltDependencies:
+  - esbuild
+  - lightningcss
+  - workerd
+# cf and @cloudflare/vite-plugin pin different runtime-types versions, so
+# `pnpm cf-typegen` and `pnpm dev`/`pnpm build` would write .cloudflare/types
+# with different workerd versions. One version keeps the committed file stable.
+# Drop this once both pin the same release.
+overrides:
+  "@cloudflare/runtime-types": 0.1.8

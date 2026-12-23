@@ -1,0 +1,10 @@
+# Baseline for editors without the oxc extension. oxfmt (oxfmt.config.ts)
+# is the source of truth; run `pnpm fix` before committing.
+root = true
+
+[*]
+charset = utf-8
+indent_style = tab
+insert_final_newline = true
+trim_trailing_whitespace = true
+end_of_line = lf
