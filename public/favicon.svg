@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<style>
+		.b0 { stop-color: #2a2a30 }
+		.b1 { stop-color: #141416 }
+		.r0 { stop-color: #ffffff; stop-opacity: 0.42 }
+		.r1 { stop-color: #ffffff; stop-opacity: 0.06 }
+		.r2 { stop-color: #ffffff; stop-opacity: 0.12 }
+		@media (prefers-color-scheme: dark) {
+			.b0 { stop-color: #3a3a42 }
+			.b1 { stop-color: #1d1d21 }
+			.r1 { stop-opacity: 0.14 }
+			.r2 { stop-opacity: 0.24 }
+		}
+	</style>
+	<defs>
+		<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2="16" y2="22">
+			<stop class="b0" offset="0" />
+			<stop class="b1" offset="1" />
+		</linearGradient>
+		<linearGradient id="r" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="26" y2="32">
+			<stop class="r0" offset="0" />
+			<stop class="r1" offset="0.45" />
+			<stop class="r2" offset="1" />
+		</linearGradient>
+		<linearGradient id="m" gradientUnits="userSpaceOnUse" x1="6" y1="2" x2="26" y2="30">
+			<stop offset="0" stop-color="#ffffff" />
+			<stop offset="0.45" stop-color="#ffffff" />
+			<stop offset="1" stop-color="#b4cbff" />
+		</linearGradient>
+	</defs>
+	<path d="M16 .5C28.6 .5 31.5 3.4 31.5 16S28.6 31.5 16 31.5 .5 28.6 .5 16 3.4 .5 16 .5z" fill="url(#b)" />
+	<path d="M16 .5C28.6 .5 31.5 3.4 31.5 16S28.6 31.5 16 31.5 .5 28.6 .5 16 3.4 .5 16 .5z" transform="translate(.32 .32) scale(.98)" fill="none" stroke="url(#r)" stroke-width=".6" />
+	<g transform="translate(5.05 4.8) scale(.7)">
+		<path fill-rule="evenodd" d="M8 2L17 2A13 13 0 0 1 30 15L30 17A13 13 0 0 1 17 30L8 30A6 6 0 0 1 2 24L2 8A6 6 0 0 1 8 2zM17.766 7.838L23.767 22.115A2.8 2.8 0 0 1 21.186 26L8.814 26A2.8 2.8 0 0 1 6.233 22.115L12.234 7.838A3 3 0 0 1 17.766 7.838z" fill="url(#m)" />
+		<circle cx="15" cy="20" r="3" fill="url(#m)" />
+	</g>
+</svg>
