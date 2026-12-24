@@ -9,41 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as ComponentsRouteImport } from './routes/components'
-import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SkillsIndexRouteImport } from './routes/skills/index'
-import { Route as InspirationIndexRouteImport } from './routes/inspiration/index'
-import { Route as GuidelinesIndexRouteImport } from './routes/guidelines/index'
-import { Route as SkillsSlugRouteImport } from './routes/skills/$slug'
-import { Route as LibrarySlugRouteImport } from './routes/library/$slug'
-import { Route as InspirationSlugRouteImport } from './routes/inspiration/$slug'
-import { Route as GuidelinesSlugRouteImport } from './routes/guidelines/$slug'
-import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as SplatRouteImport } from './routes/$'
+import { Route as ComponentsRouteImport } from './routes/components'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiGithubStarsRouteImport } from './routes/api/github-stars'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as GuidelinesIndexRouteImport } from './routes/guidelines/index'
+import { Route as GuidelinesSlugRouteImport } from './routes/guidelines/$slug'
+import { Route as InspirationIndexRouteImport } from './routes/inspiration/index'
+import { Route as InspirationSlugRouteImport } from './routes/inspiration/$slug'
+import { Route as LibrarySlugRouteImport } from './routes/library/$slug'
+import { Route as SkillsIndexRouteImport } from './routes/skills/index'
+import { Route as SkillsSlugRouteImport } from './routes/skills/$slug'
 import { Route as GuidelinesSlugDESIGNDotmdRouteImport } from './routes/guidelines/$slug_.DESIGN[.]md'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
-  id: '/llms.txt',
-  path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ComponentsRoute = ComponentsRouteImport.update({
-  id: '/components',
-  path: '/components',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SplatRoute = SplatRouteImport.update({
@@ -51,44 +36,29 @@ const SplatRoute = SplatRouteImport.update({
   path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ComponentsRoute = ComponentsRouteImport.update({
+  id: '/components',
+  path: '/components',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SkillsIndexRoute = SkillsIndexRouteImport.update({
-  id: '/skills/',
-  path: '/skills/',
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InspirationIndexRoute = InspirationIndexRouteImport.update({
-  id: '/inspiration/',
-  path: '/inspiration/',
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuidelinesIndexRoute = GuidelinesIndexRouteImport.update({
-  id: '/guidelines/',
-  path: '/guidelines/',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SkillsSlugRoute = SkillsSlugRouteImport.update({
-  id: '/skills/$slug',
-  path: '/skills/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LibrarySlugRoute = LibrarySlugRouteImport.update({
-  id: '/library/$slug',
-  path: '/library/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InspirationSlugRoute = InspirationSlugRouteImport.update({
-  id: '/inspiration/$slug',
-  path: '/inspiration/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GuidelinesSlugRoute = GuidelinesSlugRouteImport.update({
-  id: '/guidelines/$slug',
-  path: '/guidelines/$slug',
+const ApiGithubStarsRoute = ApiGithubStarsRouteImport.update({
+  id: '/api/github-stars',
+  path: '/api/github-stars',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -96,9 +66,39 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiGithubStarsRoute = ApiGithubStarsRouteImport.update({
-  id: '/api/github-stars',
-  path: '/api/github-stars',
+const GuidelinesIndexRoute = GuidelinesIndexRouteImport.update({
+  id: '/guidelines/',
+  path: '/guidelines/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidelinesSlugRoute = GuidelinesSlugRouteImport.update({
+  id: '/guidelines/$slug',
+  path: '/guidelines/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InspirationIndexRoute = InspirationIndexRouteImport.update({
+  id: '/inspiration/',
+  path: '/inspiration/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InspirationSlugRoute = InspirationSlugRouteImport.update({
+  id: '/inspiration/$slug',
+  path: '/inspiration/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibrarySlugRoute = LibrarySlugRouteImport.update({
+  id: '/library/$slug',
+  path: '/library/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsIndexRoute = SkillsIndexRouteImport.update({
+  id: '/skills/',
+  path: '/skills/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsSlugRoute = SkillsSlugRouteImport.update({
+  id: '/skills/$slug',
+  path: '/skills/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuidelinesSlugDESIGNDotmdRoute =
@@ -241,32 +241,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/llms.txt': {
-      id: '/llms.txt'
-      path: '/llms.txt'
-      fullPath: '/llms.txt'
-      preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/components': {
-      id: '/components'
-      path: '/components'
-      fullPath: '/components'
-      preLoaderRoute: typeof ComponentsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$': {
@@ -276,60 +255,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/components': {
+      id: '/components'
+      path: '/components'
+      fullPath: '/components'
+      preLoaderRoute: typeof ComponentsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/skills/': {
-      id: '/skills/'
-      path: '/skills'
-      fullPath: '/skills/'
-      preLoaderRoute: typeof SkillsIndexRouteImport
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/inspiration/': {
-      id: '/inspiration/'
-      path: '/inspiration'
-      fullPath: '/inspiration/'
-      preLoaderRoute: typeof InspirationIndexRouteImport
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/guidelines/': {
-      id: '/guidelines/'
-      path: '/guidelines'
-      fullPath: '/guidelines/'
-      preLoaderRoute: typeof GuidelinesIndexRouteImport
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/skills/$slug': {
-      id: '/skills/$slug'
-      path: '/skills/$slug'
-      fullPath: '/skills/$slug'
-      preLoaderRoute: typeof SkillsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/library/$slug': {
-      id: '/library/$slug'
-      path: '/library/$slug'
-      fullPath: '/library/$slug'
-      preLoaderRoute: typeof LibrarySlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inspiration/$slug': {
-      id: '/inspiration/$slug'
-      path: '/inspiration/$slug'
-      fullPath: '/inspiration/$slug'
-      preLoaderRoute: typeof InspirationSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/guidelines/$slug': {
-      id: '/guidelines/$slug'
-      path: '/guidelines/$slug'
-      fullPath: '/guidelines/$slug'
-      preLoaderRoute: typeof GuidelinesSlugRouteImport
+    '/api/github-stars': {
+      id: '/api/github-stars'
+      path: '/api/github-stars'
+      fullPath: '/api/github-stars'
+      preLoaderRoute: typeof ApiGithubStarsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -339,11 +297,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/github-stars': {
-      id: '/api/github-stars'
-      path: '/api/github-stars'
-      fullPath: '/api/github-stars'
-      preLoaderRoute: typeof ApiGithubStarsRouteImport
+    '/guidelines/': {
+      id: '/guidelines/'
+      path: '/guidelines'
+      fullPath: '/guidelines/'
+      preLoaderRoute: typeof GuidelinesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guidelines/$slug': {
+      id: '/guidelines/$slug'
+      path: '/guidelines/$slug'
+      fullPath: '/guidelines/$slug'
+      preLoaderRoute: typeof GuidelinesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inspiration/': {
+      id: '/inspiration/'
+      path: '/inspiration'
+      fullPath: '/inspiration/'
+      preLoaderRoute: typeof InspirationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inspiration/$slug': {
+      id: '/inspiration/$slug'
+      path: '/inspiration/$slug'
+      fullPath: '/inspiration/$slug'
+      preLoaderRoute: typeof InspirationSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/$slug': {
+      id: '/library/$slug'
+      path: '/library/$slug'
+      fullPath: '/library/$slug'
+      preLoaderRoute: typeof LibrarySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skills/': {
+      id: '/skills/'
+      path: '/skills'
+      fullPath: '/skills/'
+      preLoaderRoute: typeof SkillsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skills/$slug': {
+      id: '/skills/$slug'
+      path: '/skills/$slug'
+      fullPath: '/skills/$slug'
+      preLoaderRoute: typeof SkillsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guidelines/$slug_/DESIGN.md': {

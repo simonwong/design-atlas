@@ -53,6 +53,7 @@ Code layout and import rules: `feature-based.md`.
 ## Tooling
 
 - `vite.config.ts` puts `cloudflare()` before `tanstackStart()`; the order is required. `appPlugins()` is the subset `vitest.config.ts` reuses, because the Cloudflare plugin rejects the options Vitest sets.
+- Upgrade `@tanstack/react-start`, `react-router`, `router-plugin` and `react-router-ssr-query` together. When they do not match, pages can answer 200 with an empty `<main>`; `src/router.test.tsx` renders pages on the server to catch that. React Start 1.170 and later need Vitest 5, so `package.json` holds it at 1.169.
 - Under Vitest, `cloudflare:workers` resolves to `src/test/cloudflare-workers.stub.ts`.
 - Ultracite runs oxlint (`oxlint.config.ts`, including the feature boundaries) and oxfmt (`oxfmt.config.ts`): tabs, double quotes, width 80. Markdown and `src/styles.css` are not formatted.
 - CI runs `check`, `typecheck`, `test`, `build` and a check that the committed Worker types are current. It needs no secrets.
