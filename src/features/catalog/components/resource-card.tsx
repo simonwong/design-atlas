@@ -1,11 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { entryPath, getCaptures } from "../lib/entries";
+import { entryPath } from "../lib/entries";
 import { cardFacts } from "../lib/labels";
 import type { CatalogEntry } from "../schemas";
-import { clipSource, EntryPicture, PictureFrame } from "./capture-picture";
-import { CardClip } from "./clip";
+import { EntryPicture, PictureFrame } from "./capture-picture";
 
 // Three columns on a wide screen, two on a tablet, one on a phone.
 const GRID_SIZES = "(min-width: 80rem) 30vw, (min-width: 40rem) 46vw, 92vw";
@@ -29,7 +28,6 @@ export function ResourceCard({
 	sizes = GRID_SIZES,
 	starsNode,
 }: ResourceCardProps) {
-	const [capture] = getCaptures(entry.slug);
 	return (
 		<article className="min-w-0">
 			<Link
@@ -38,9 +36,6 @@ export function ResourceCard({
 			>
 				<PictureFrame className="after:transition-[box-shadow] group-hover:after:inset-ring-accent-ink group-active:after:inset-ring-accent-ink">
 					<EntryPicture entry={entry} priority={priority} sizes={sizes} />
-					{capture?.clip ? (
-						<CardClip src={clipSource(entry.slug, capture)} />
-					) : null}
 				</PictureFrame>
 				<div className="mt-3.5">
 					<div className="flex items-baseline justify-between gap-3">

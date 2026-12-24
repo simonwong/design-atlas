@@ -44,6 +44,10 @@ export function CardClip({ src }: ClipProps) {
 		// From the first frame each time. Not on pause: the clip is still fading
 		// out then, and the jump would show.
 		const play = () => {
+			// The clip of the other theme.
+			if (!video.checkVisibility()) {
+				return;
+			}
 			video.currentTime = 0;
 			start(video);
 		};

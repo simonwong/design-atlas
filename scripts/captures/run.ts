@@ -3,15 +3,16 @@
 //   pnpm sync:captures               every capture in plan.ts
 //   pnpm sync:captures heroui beui   some libraries, by slug
 //
-// Each capture opens a public page of the library in a clean Chrome, finds its
-// anchor text and saves the region around it to public/captures/. The source
-// URL, date and size go to src/features/catalog/data/captures.json. When a page
-// fails, or its anchor is gone, the old file and its record stay, and the run
-// ends with an error that names it. Look at every new picture before committing.
+// Each capture opens a public page of the library in a clean Chrome, once light
+// and once dark, finds its anchor text and saves the region around it to
+// public/captures/. The source URL, date and size go to
+// src/features/catalog/data/captures.json. When one of the two fails, or its
+// anchor is gone, the old files and their record stay, and the run ends with an
+// error that names it. Look at every new picture before committing.
 //
 // Needs Google Chrome (or CHROME_PATH). Clips also need ffmpeg.
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -21,6 +22,7 @@ import { capturesSchema } from "../../src/features/catalog/schemas";
 import type { Capture } from "../../src/features/catalog/schemas";
 import { launch } from "./browser";
 import type { Browser, Page } from "./browser";
+import { toWebp } from "./image";
 import { plan } from "./plan";
 import type { PlannedCapture } from "./plan";
 
@@ -31,7 +33,11 @@ const OUTPUT = path.join(ROOT, "public/captures");
 // File widths, 4:3: one for the search results, two for the <img> srcset.
 const WIDTHS = [160, 720, 1440] as const;
 const CLIP_WIDTH = 960;
-const PARALLEL = 5;
+// Each one opens two pages.
+const PARALLEL = 3;
+
+const SCHEMES = ["light", "dark"] as const;
+type Scheme = (typeof SCHEMES)[number];
 
 // Closes promotions and cookie notices with the buttons they offer, always the
 // refusing one.
@@ -83,7 +89,11 @@ interface Region {
 	height: number;
 }
 
-async function openPage(browser: Browser, item: PlannedCapture): Promise<Page> {
+async function openPage(
+	browser: Browser,
+	item: PlannedCapture,
+	scheme: Scheme
+): Promise<Page> {
 	const page = await browser.open();
 	const { height, width } = item.viewport;
 	await page.send("Page.enable");
@@ -104,9 +114,7 @@ async function openPage(browser: Browser, item: PlannedCapture): Promise<Page> {
 		timezoneId: "America/New_York",
 	});
 	await page.send("Emulation.setEmulatedMedia", {
-		features: [
-			{ name: "prefers-color-scheme", value: item.colorScheme ?? "light" },
-		],
+		features: [{ name: "prefers-color-scheme", value: scheme }],
 	});
 	if (item.localStorage) {
 		await page.send("Page.addScriptToEvaluateOnNewDocument", {
@@ -128,6 +136,13 @@ async function openPage(browser: Browser, item: PlannedCapture): Promise<Page> {
 	await Promise.race([loaded, sleep(15_000)]);
 	await sleep(item.wait ?? 3000);
 	await page.evaluate(CLOSE_POPUPS);
+	const switchTheme = Object.entries(item.switchTo ?? {}).find(
+		([theme]) => theme === scheme
+	)?.[1];
+	if (switchTheme) {
+		await page.evaluate(switchTheme);
+		await sleep(1500);
+	}
 	if (item.scroll) {
 		await page.evaluate(scrollTo(item.scroll));
 		await sleep(3000);
@@ -180,24 +195,6 @@ async function findRegion(page: Page, item: PlannedCapture): Promise<Region> {
 		throw new Error(`the region moved out of view (y ${Math.round(y)})`);
 	}
 	return { x, y, width, height };
-}
-
-// Chrome itself scales and encodes, so the script needs no image library.
-async function toWebp(page: Page, png: string): Promise<Buffer[]> {
-	const encoded: string[] = await page.evaluate(`(async () => {
-		const image = await createImageBitmap(await (await fetch("data:image/png;base64,${png}")).blob());
-		return Promise.all(${JSON.stringify(WIDTHS)}.map(async (width) => {
-			const canvas = new OffscreenCanvas(width, width * 3 / 4);
-			const context = canvas.getContext("2d");
-			context.imageSmoothingQuality = "high";
-			context.drawImage(image, 0, 0, canvas.width, canvas.height);
-			const bytes = new Uint8Array(await (await canvas.convertToBlob({ type: "image/webp", quality: 0.8 })).arrayBuffer());
-			let binary = "";
-			for (const byte of bytes) binary += String.fromCharCode(byte);
-			return btoa(binary);
-		}));
-	})()`);
-	return encoded.map((data) => Buffer.from(data, "base64"));
 }
 
 // Records what the page itself plays while a real pointer visits the planned
@@ -297,8 +294,18 @@ async function record(
 	}
 }
 
-async function take(browser: Browser, item: PlannedCapture): Promise<Capture> {
-	const page = await openPage(browser, item);
+// Saves the picture, and the clip when one is planned, to a folder.
+async function takeOne(
+	browser: Browser,
+	item: PlannedCapture,
+	scheme: Scheme,
+	folder: string
+): Promise<void> {
+	const page = await openPage(browser, item, scheme);
+	const file = path.join(
+		folder,
+		scheme === "dark" ? `${item.name}-dark` : item.name
+	);
 	try {
 		const region = await findRegion(page, item);
 		const { data } = await page.send("Page.captureScreenshot", {
@@ -310,31 +317,37 @@ async function take(browser: Browser, item: PlannedCapture): Promise<Capture> {
 				scale: WIDTHS[2] / (region.width * 2),
 			},
 		});
-		const blank = await browser.open();
-		const files = await toWebp(blank, data);
-		await blank.close();
-
-		const folder = path.join(OUTPUT, item.slug);
-		await mkdir(folder, { recursive: true });
-		// Recorded before anything is written, so a failed clip changes nothing.
-		await record(page, item, region, path.join(folder, `${item.name}.mp4`));
+		const images = await toWebp(browser, data, WIDTHS, 4 / 3);
 		await Promise.all(
-			files.map((file, index) =>
-				writeFile(path.join(folder, `${item.name}-${WIDTHS[index]}.webp`), file)
+			images.map((image, index) =>
+				writeFile(`${file}-${WIDTHS[index]}.webp`, image)
 			)
 		);
-		return {
-			name: item.name,
-			title: item.title,
-			sourceUrl: item.url,
-			capturedOn: new Date().toISOString().slice(0, 10),
-			viewport: item.viewport,
-
-			...(item.motion ? { clip: true } : {}),
-		};
+		await record(page, item, region, `${file}.mp4`);
 	} finally {
 		await page.close();
 	}
+}
+
+// Both schemes or nothing: the files move to public/ once all of them exist.
+async function take(browser: Browser, item: PlannedCapture): Promise<Capture> {
+	const folder = await mkdtemp(path.join(tmpdir(), "atlas-pictures-"));
+	try {
+		await Promise.all(
+			SCHEMES.map((scheme) => takeOne(browser, item, scheme, folder))
+		);
+		await cp(folder, path.join(OUTPUT, item.slug), { recursive: true });
+	} finally {
+		await rm(folder, { recursive: true, force: true });
+	}
+	return {
+		name: item.name,
+		title: item.title,
+		sourceUrl: item.url,
+		capturedOn: new Date().toISOString().slice(0, 10),
+		viewport: item.viewport,
+		...(item.motion ? { clip: true } : {}),
+	};
 }
 
 async function main(): Promise<void> {

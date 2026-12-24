@@ -62,7 +62,7 @@ _Avoid_: goes well with, primitive
 ## Pictures
 
 **Capture**:
-A picture or short recording taken from a library's own public page in a real browser, shown with its source and date.
+A picture or short recording taken from a library's own public page in a real browser, once light and once dark, shown with its source and date.
 _Avoid_: specimen, preview, demo, mockup
 
 **Skill picture**:

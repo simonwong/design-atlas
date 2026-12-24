@@ -15,7 +15,7 @@ pnpm typecheck               # tsc --noEmit
 pnpm check [files]           # oxfmt --check + oxlint (read-only)
 pnpm fix [files]             # oxlint --fix + oxfmt --write
 pnpm sync:stars              # refresh the star snapshot from GitHub (committed)
-pnpm sync:captures [slug]    # retake library pictures with Chrome (committed)
+pnpm sync:captures [slug]    # retake library pictures, light and dark, with Chrome (committed)
 pnpm sync:skills             # refresh the list of skills in each pack (committed)
 pnpm cf-typegen              # regenerate .cloudflare/types (committed)
 pnpm run deploy              # `pnpm deploy` is a pnpm builtin, not this script
@@ -41,7 +41,7 @@ pnpm run deploy              # `pnpm deploy` is a pnpm builtin, not this script
 - **Page head:** every page route sets `head: () => seo({ path, title })` from `@/lib/seo`. Call it on **leaf routes only**: a layout route would add a second canonical, because TanStack Router merges `links` without deduplicating them. Use `noindex: true` for pages that should stay out of search and `canonicalPath` for indexable duplicates; a noindex page always gets a self-canonical. Pass structured data as `jsonLd`.
 - **Sitemap:** feature-independent pages go in `staticPublicPaths` (`src/lib/site.ts`); `src/routes/sitemap[.]xml.ts` appends feature-owned paths. Set `lastmod` only from a real content date.
 - **Suppressions:** `// oxlint-disable-next-line <plugin>/<rule> -- reason`, one rule, with a reason.
-- **Pictures:** a library is shown with a real capture of its own public page, credited with source and date. Never redraw it, never use AI images, never go past a login or paywall. Inspiration sources get no picture. See `docs/design/design-system.md`.
+- **Pictures:** a library is shown with a real capture of its own public page, once light and once dark, credited with source and date. Never redraw it, never use AI images, never go past a login or paywall. Inspiration sources get no picture. See `docs/design/design-system.md`.
 - **Entry IDs** (`C-001`, `G-01`) are data only. Never show them on a page, in search or in `llms.txt`.
 - **UI:** use primitives from `src/components/ui/` and `cn()` from `@/lib/utils`. Read `docs/design/design-system.md` before changing `src/styles.css` or adding a primitive.
 

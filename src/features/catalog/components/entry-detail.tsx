@@ -17,12 +17,7 @@ import { getCaptures, getRepoSnapshot } from "../lib/entries";
 import { decidingFacts, moreFacts } from "../lib/labels";
 import { packSkillCount } from "../lib/pack-skills";
 import type { Capture, CatalogEntry } from "../schemas";
-import {
-	CaptureImage,
-	clipSource,
-	EntryPicture,
-	PictureFrame,
-} from "./capture-picture";
+import { CapturePicture, EntryPicture, PictureFrame } from "./capture-picture";
 import { ClipPlayer } from "./clip";
 import { FactList } from "./fact-list";
 import { OutboundLink } from "./outbound-link";
@@ -49,19 +44,16 @@ function CaptureFigure({
 	return (
 		<figure>
 			<PictureFrame>
-				<CaptureImage
+				<CapturePicture
 					capture={capture}
 					libraryName={entry.name}
 					priority={priority}
+					renderClip={(src) => (
+						<ClipPlayer src={src} subject={`${entry.name}: ${capture.title}`} />
+					)}
 					sizes={sizes}
 					slug={entry.slug}
 				/>
-				{capture.clip ? (
-					<ClipPlayer
-						src={clipSource(entry.slug, capture)}
-						subject={`${entry.name}: ${capture.title}`}
-					/>
-				) : null}
 			</PictureFrame>
 			<figcaption className={captionClass}>
 				<span className="font-medium text-foreground">{capture.title}.</span>{" "}

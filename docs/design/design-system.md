@@ -27,7 +27,7 @@ The rules behind [`src/styles.css`](../../src/styles.css). Keep the two in sync.
 - `accent` is shadcn's name for a hover fill. The brand color is `accent-ink`.
 - The site follows the system until a visitor uses the button in the header. The choice is kept in `localStorage`, and picking the system's own theme removes it. The script in `src/lib/theme.ts` sets `.dark` on `<html>` before the first paint.
 - Write colors as tokens, so both themes follow. Use `dark:` only for what has no token, such as a scrim. Text on `accent-ink` is `text-background`, never white.
-- Nothing on the server knows the theme. Render both versions and let CSS show one, as `ThemeToggle` does.
+- Nothing on the server knows the theme. Render both versions and let CSS show one, as `ThemeToggle` and `CapturePicture` do.
 - Links: inside a sentence use `bodyLinkClass` (blue, underlined); on their own line use `sectionLinkClass` (blue, underlined on hover).
 
 ## Typography
@@ -68,7 +68,7 @@ Inter (400–700) and Geist Mono come from [`src/fonts.css`](../../src/fonts.css
 
 ## Pictures
 
-- **Libraries** show a real capture of their own public page, credited with source and date in the caption. Never redraw one, never use AI images, never go past a login or paywall. A capture leaves the site when its owner asks.
+- **Libraries** show a real capture of their own public page, one light and one dark (`<name>-dark`), and the page shows the one of its theme. A site that ignores the system is switched with `switchTo` in `scripts/captures/plan.ts`. Captures are credited with source and date in the caption. Never redraw one, never use AI images, never go past a login or paywall. A capture leaves the site when its owner asks.
 - **Skill packs** show a picture that we draw in code from the pack's own data (`src/features/catalog/components/skill-picture/`): its palettes, its diagram types, its easing curves. The caption says that it is drawn by DesignAtlas.
 - **Inspiration sites** get no picture, because they show other people's work.
 - Every picture sits in `pictureFrameClass`: 4:3, 6px corners, a hairline drawn on top so that white captures keep an edge.

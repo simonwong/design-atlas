@@ -30,7 +30,7 @@ src/
   components/        shared components; ui/ holds shadcn primitives, atlas/ the site's own
   lib/               site identity, SEO, env validation, Workers helpers
   integrations/      TanStack Query provider
-public/captures/     pictures of the libraries, taken from their own sites
+public/captures/     pictures of the libraries, light and dark, taken from their own sites
 scripts/             sync of pictures, skills and stars; check before a deploy
 docs/                architecture, design system, agent workflow
 ```

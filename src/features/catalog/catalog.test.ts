@@ -247,10 +247,12 @@ describe("pictures", () => {
 	});
 
 	it("has every file it lists", () => {
-		const files = all.flatMap(({ clip, name, slug }) => [
-			...[160, 720, 1440].map((width) => `${slug}/${name}-${width}.webp`),
-			...(clip ? [`${slug}/${name}.mp4`] : []),
-		]);
+		const files = all.flatMap(({ clip, name, slug }) =>
+			[name, `${name}-dark`].flatMap((file) => [
+				...[160, 720, 1440].map((width) => `${slug}/${file}-${width}.webp`),
+				...(clip ? [`${slug}/${file}.mp4`] : []),
+			])
+		);
 		const missing = files.filter(
 			(file) => !existsSync(path.join(process.cwd(), "public/captures", file))
 		);

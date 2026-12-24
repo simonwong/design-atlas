@@ -18,7 +18,10 @@ export interface PlannedCapture {
 	// 4:3; the height follows from the width.
 	region: { x: number; y: number; width: number };
 	anchor: { text: string; x: number; y: number };
-	colorScheme?: "light" | "dark";
+	// Every capture is taken twice, for the light and the dark theme of the atlas.
+	// Most sites follow the system. This runs in the page of one that does not, for
+	// the theme it does not open in.
+	switchTo?: { light: string } | { dark: string };
 	// For scroll-driven pages only; everything else is captured unscrolled.
 	scroll?: number;
 	// Time for entrance animations and images, in milliseconds.
@@ -43,6 +46,13 @@ function press(selector: string): string {
 	target.click();
 }`;
 }
+
+// beUI opens dark whatever the system says; the first item of its menu is light.
+const BEUI_LIGHT = `(async () => {
+	${press('[aria-label="Theme"]')}
+	await new Promise((resolve) => setTimeout(resolve, 600));
+	${press("[role=menuitemradio]")}
+})()`;
 
 export const plan: readonly PlannedCapture[] = [
 	{
@@ -72,6 +82,7 @@ export const plan: readonly PlannedCapture[] = [
 		viewport: { width: 1280, height: 1300 },
 		region: { x: 312, y: 180, width: 944 },
 		anchor: { text: "Heatwave", x: 332, y: 390 },
+		switchTo: { light: press('[aria-label="Switch to light mode"]') },
 		motion: { ms: 5000, pointer: [[0.5, 0.52]] },
 	},
 	{
@@ -82,6 +93,7 @@ export const plan: readonly PlannedCapture[] = [
 		viewport: { width: 1280, height: 1300 },
 		region: { x: 312, y: 180, width: 944 },
 		anchor: { text: "ASCII Text", x: 332, y: 390 },
+		switchTo: { light: press('[aria-label="Switch to light mode"]') },
 	},
 	{
 		slug: "cult-ui",
@@ -101,6 +113,7 @@ export const plan: readonly PlannedCapture[] = [
 		viewport: { width: 1280, height: 1700 },
 		region: { x: 80, y: 617, width: 1120 },
 		anchor: { text: "A stock index, day by day", x: 101, y: 665 },
+		switchTo: { light: BEUI_LIGHT },
 		wait: 4000,
 		motion: {
 			ms: 5000,
@@ -120,6 +133,7 @@ export const plan: readonly PlannedCapture[] = [
 		viewport: { width: 1280, height: 1700 },
 		region: { x: 300, y: 610, width: 670 },
 		anchor: { text: "Bookshelf", x: 320, y: 855 },
+		switchTo: { light: BEUI_LIGHT },
 		wait: 4000,
 	},
 	{
@@ -141,6 +155,7 @@ export const plan: readonly PlannedCapture[] = [
 		region: { x: 323, y: 3045, width: 940 },
 		anchor: { text: "Context Menu", x: 345, y: 3269 },
 		wait: 5000,
+		switchTo: { dark: press('[aria-label="Use dark mode"]') },
 	},
 	{
 		slug: "boardui",
@@ -151,6 +166,7 @@ export const plan: readonly PlannedCapture[] = [
 		region: { x: 10, y: 420, width: 1260 },
 		anchor: { text: "Home Dashboard", x: 32, y: 687 },
 		wait: 5000,
+		switchTo: { dark: press('[aria-label="Use dark mode"]') },
 	},
 	{
 		slug: "bencho",
@@ -263,6 +279,7 @@ export const plan: readonly PlannedCapture[] = [
 		viewport: { width: 1280, height: 4000 },
 		region: { x: 80, y: 1120, width: 1120 },
 		anchor: { text: "Folder component", x: 109, y: 1396 },
+		switchTo: { light: press('[aria-label="Toggle theme"]') },
 		wait: 4000,
 		motion: {
 			ms: 6000,
@@ -282,6 +299,7 @@ export const plan: readonly PlannedCapture[] = [
 		viewport: { width: 1280, height: 4000 },
 		region: { x: 80, y: 2500, width: 1120 },
 		anchor: { text: "Fluid Orb", x: 109, y: 2782 },
+		switchTo: { light: press('[aria-label="Toggle theme"]') },
 		wait: 4000,
 	},
 	{

@@ -195,7 +195,8 @@ export type SkillCopy = z.infer<typeof skillCopySchema>;
 // data/captures.json, written by scripts/captures/run.ts: the pictures of each
 // library, by slug. The first one is the picture on its card.
 export const captureSchema = z.object({
-	// File name in public/captures/<slug>/, without the width.
+	// File name in public/captures/<slug>/, without the width. The picture of the
+	// dark page is next to it, as <name>-dark.
 	name: slugSchema,
 	// What it shows, for the caption and the alternative text.
 	title: z.string().min(1),
