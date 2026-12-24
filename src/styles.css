@@ -1,9 +1,13 @@
 @import "tailwindcss";
 @import "./fonts.css";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 @plugin "@tailwindcss/typography";
+
+/* State attributes that Base UI sets. Without specificity, so that a class on
+   the same element can still win. */
+@custom-variant data-active (&:where([data-active]));
+@custom-variant data-checked (&:where([data-checked]));
 
 /* Hover styles are for a pointer that can hover and is precise. A tap would
    leave them stuck on. Touch gets its feedback from `active:`. */
