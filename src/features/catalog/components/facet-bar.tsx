@@ -94,6 +94,8 @@ function FacetMenu({
 			<Popover.Trigger
 				className={cn(
 					chipClass,
+					// Tighter on small desktops, so the row of pills fits beside it.
+					"px-2.5 2xl:px-3.5",
 					selected > 0 ? activeTriggerClass : "data-popup-open:bg-muted"
 				)}
 			>
