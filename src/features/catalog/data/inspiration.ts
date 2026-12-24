@@ -113,39 +113,36 @@ export const inspirationInputs: readonly InspirationSourceInput[] = [
 		slug: "cta-gallery",
 		name: "CTA Gallery",
 		tagline:
-			"Call-to-action sections from real websites, sorted into 8 patterns.",
+			"Calls to action from real websites: buttons, forms, pop-ups, pricing and more.",
 		summary:
-			"CTA Gallery collects only one thing: the call-to-action section, usually the last block of a landing page. The examples come from live websites and are sorted into eight layout patterns, so you can compare wording, layout and buttons. It is free.",
+			"CTA Gallery collects one thing: the parts of a website that ask you to act. Screenshots from live sites are sorted into eight categories: buttons, call-to-buy, downloads, forms, pop-ups, navigation, newsletters and pricing. It is free to browse.",
 		verdict:
-			"Worth five minutes when the end of your landing page feels weak. It does one job, so look elsewhere for headers, pricing tables or product screens.",
+			"Worth five minutes when a sign-up form, pop-up or pricing block feels weak and you want to see how others word it. It shows single parts, so look elsewhere for whole pages or product flows.",
 		bestFor: [
-			"Writing or designing the end of a landing page",
+			"Sign-up forms, newsletter boxes and pop-ups",
 			"Comparing button text and layout quickly",
 		],
-		notIdealFor: [
-			"Navigation, pricing or product screens",
-			"Component code to copy",
-		],
+		notIdealFor: ["Whole pages and product flows", "Component code to copy"],
 		homepageUrl: "https://www.cta.gallery/",
 		formats: ["cta-sections"],
-		scopeLabel: "8 call-to-action patterns",
+		scopeLabel: "8 call-to-action categories",
 		aiReadiness: { shadcnCli: false, mcp: null, llmsTxt: null },
 		pricing: { model: "free", label: "Free to browse" },
 		tags: ["call to action", "landing pages", "conversion"],
 		sourceUrl: "https://www.cta.gallery/",
-		checkedAt: "2026-12-22",
+		checkedAt: "2026-12-24",
 		seoTitle: "CTA Gallery: Call-to-Action Examples | DesignAtlas",
 		seoDescription:
-			"What CTA Gallery offers: a free archive of call-to-action sections from live websites, sorted into eight layout patterns, and when it is worth a look.",
+			"What CTA Gallery offers: free screenshots of buttons, forms, pop-ups, navigation and pricing from live websites in eight categories, and when it helps.",
 	},
 	{
 		type: "inspiration",
 		id: "I-006",
 		slug: "cue-sounds",
 		name: "Cue Sounds",
-		tagline: "1,954 interface sounds made from code, with more than 100 free.",
+		tagline: "1,800+ interface sounds made from code, with more than 100 free.",
 		summary:
-			"Cue Sounds is a library of 1,954 short interface sounds, such as clicks, pops and chimes. They are generated in the browser with the Web Audio API, so there are no audio files to load. More than 100 are free, and commercial access starts at $29.",
+			"Cue Sounds is a library of more than 1,800 short interface sounds, such as clicks, pops and chimes. They are generated in the browser with the Web Audio API, so there are no audio files to load. More than 100 are free, and commercial access starts at $29.",
 		verdict:
 			"An easy way to try sound in a web app without handling audio files. Keep it to a few moments and give people a way to turn it off.",
 		bestFor: [
@@ -158,7 +155,7 @@ export const inspirationInputs: readonly InspirationSourceInput[] = [
 		],
 		homepageUrl: "https://sounds.cuedesign.space/",
 		formats: ["sound"],
-		scopeLabel: "1,954 generated sounds",
+		scopeLabel: "1,800+ generated sounds",
 		aiReadiness: {
 			shadcnCli: false,
 			mcp: "Cue Sounds MCP server",
@@ -171,8 +168,8 @@ export const inspirationInputs: readonly InspirationSourceInput[] = [
 		tags: ["audio", "Web Audio", "feedback"],
 		sourceUrl: "https://sounds.cuedesign.space/",
 		checkedAt: "2026-12-22",
-		seoTitle: "Cue Sounds: 1,954 Interface Sounds | DesignAtlas",
+		seoTitle: "Cue Sounds: 1,800+ Interface Sounds | DesignAtlas",
 		seoDescription:
-			"What Cue Sounds offers: 1,954 interface sounds generated with the Web Audio API, more than 100 of them free, what commercial access costs and who it suits.",
+			"What Cue Sounds offers: 1,800+ interface sounds generated with the Web Audio API, more than 100 of them free, what commercial access costs and who it suits.",
 	},
 ];

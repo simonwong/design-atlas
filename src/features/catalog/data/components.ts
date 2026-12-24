@@ -65,9 +65,9 @@ export const componentInputs: readonly ComponentLibraryInput[] = [
 		id: "C-002",
 		slug: "react-bits",
 		name: "React Bits",
-		tagline: "239 animated text effects, backgrounds and components for React.",
+		tagline: "240 animated text effects, backgrounds and components for React.",
 		summary:
-			"React Bits is a collection of 239 free animated React components: text effects, backgrounds, cursors, cards and small interactions. Each comes in JavaScript or TypeScript, with plain CSS or Tailwind CSS, and you copy its source into your project.",
+			"React Bits is a collection of 240 free animated React components: text effects, backgrounds, cursors, cards and small interactions. Each comes in JavaScript or TypeScript, with plain CSS or Tailwind CSS, and you copy its source into your project.",
 		verdict:
 			"Go here first when a landing page needs one strong effect. Many backgrounds run on the GPU, so check them on a mid-range phone, and use one or two per page.",
 		bestFor: [
@@ -87,7 +87,7 @@ export const componentInputs: readonly ComponentLibraryInput[] = [
 		primitiveBase: [],
 		installCommand: "npx shadcn@latest add @react-bits/SplitText-TS-TW",
 		installNote: "one component, here SplitText",
-		componentCountLabel: "239 components",
+		componentCountLabel: "240 components",
 		homepageUrl: "https://reactbits.dev",
 		repo: "DavidHDev/react-bits",
 		license: {
@@ -107,9 +107,9 @@ export const componentInputs: readonly ComponentLibraryInput[] = [
 			"landing pages",
 			"WebGL",
 		],
-		seoTitle: "React Bits: 239 Animated React Components | DesignAtlas",
+		seoTitle: "React Bits: 240 Animated React Components | DesignAtlas",
 		seoDescription:
-			"See React Bits before you install it: 239 free animated React components, text effects and backgrounds, how to add one, and what its Commons Clause forbids.",
+			"See React Bits before you install it: 240 free animated React components, text effects and backgrounds, how to add one, and what its Commons Clause forbids.",
 		evidence: {
 			delivery: "https://reactbits.dev/get-started/installation",
 			styling: "https://github.com/DavidHDev/react-bits#readme",
@@ -245,7 +245,7 @@ export const componentInputs: readonly ComponentLibraryInput[] = [
 		tagline:
 			"Animated components for React, with a companion set for React Native.",
 		summary:
-			"beUI is an MIT collection of 246 installable items for the web, including blocks and interface sounds, plus a separate React Native library. You copy the source in with the shadcn CLI on the web and with beUI's own CLI on mobile.",
+			"beUI is an MIT collection of 248 installable items for the web, including blocks and interface sounds, plus a separate React Native library. You copy the source in with the shadcn CLI on the web and with beUI's own CLI on mobile.",
 		verdict:
 			"One of the few animated sets that covers both the web and React Native. The two are separate code bases, so check that the component you want exists in both before you plan around it.",
 		bestFor: [
@@ -264,7 +264,7 @@ export const componentInputs: readonly ComponentLibraryInput[] = [
 		primitiveBase: [],
 		installCommand: "npx shadcn@latest add @beui/animated-toast-stack",
 		installNote: "one component, here Toast Stack",
-		componentCountLabel: "246 web items, plus React Native",
+		componentCountLabel: "248 web items, plus React Native",
 		homepageUrl: "https://beui.dev",
 		repo: "starc007/ui-components",
 		license: {
@@ -701,9 +701,9 @@ export const componentInputs: readonly ComponentLibraryInput[] = [
 		slug: "rare-ui",
 		name: "Rare UI",
 		tagline:
-			"36 springy, frosted React components, including a set for AI voice and chat.",
+			"37 springy, frosted React components, including a set for AI voice and chat.",
 		summary:
-			"Rare UI is a free collection of 36 animated React components, from folders and sidebars to a set for AI apps with orbs and prompt boxes. The shadcn CLI copies each one in as Tailwind CSS source, and nearly all of them use Motion.",
+			"Rare UI is a free collection of 37 animated React components, from folders and sidebars to a set for AI apps with orbs and prompt boxes. The shadcn CLI copies each one in as Tailwind CSS source, and nearly all of them use Motion.",
 		verdict:
 			"Pretty, detailed parts for an app that wants a soft, tactile feel. Read the license before you ship: it asks for a visible credit link to rareui.com.",
 		bestFor: [
@@ -722,7 +722,7 @@ export const componentInputs: readonly ComponentLibraryInput[] = [
 		primitiveBase: [],
 		installCommand: "npx shadcn@latest add swamimalode07/rare-ui/fluid-orb",
 		installNote: "one component, here Fluid Orb",
-		componentCountLabel: "36 components",
+		componentCountLabel: "37 components",
 		homepageUrl: "https://www.rareui.com",
 		repo: "swamimalode07/rare-ui",
 		license: {
@@ -736,9 +736,9 @@ export const componentInputs: readonly ComponentLibraryInput[] = [
 			label: "Free, with a credit link",
 		},
 		tags: ["animation", "AI interfaces", "motion", "registry"],
-		seoTitle: "Rare UI: 36 Animated React Components | DesignAtlas",
+		seoTitle: "Rare UI: 37 Animated React Components | DesignAtlas",
 		seoDescription:
-			"See what Rare UI looks like: 36 free animated React components with a set for AI voice and chat, the install command, and its credit link requirement.",
+			"See what Rare UI looks like: 37 free animated React components with a set for AI voice and chat, the install command, and its credit link requirement.",
 		evidence: {
 			delivery: "https://github.com/swamimalode07/rare-ui/blob/main/README.md",
 			styling:
