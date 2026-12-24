@@ -32,7 +32,7 @@ src/features/<name>/
 
 ## Public surface
 
-- `index.ts` is the only entry point other code uses: `import { getEntry } from "@/features/catalog"`.
+- `index.ts` is the only entry point other code uses: `import { entryPath } from "@/features/catalog"`.
 - Export by name. No `export *`.
 - Export only client-safe code: components, query options, server functions (`*.functions.ts`, whose handlers are stripped from the client bundle), schemas, types, data. Never re-export a `*.server.ts` module.
 - Never import a feature's own `index.ts` from inside the feature; that creates cycles.

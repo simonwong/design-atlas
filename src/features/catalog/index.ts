@@ -15,7 +15,6 @@ export {
 	getCatalogSitemapEntries,
 	getComponentLibrary,
 	getDesignSkill,
-	getEntry,
 	getInspirationSource,
 	getRepoSnapshot,
 	librariesOfKind,

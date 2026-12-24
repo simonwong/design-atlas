@@ -25,8 +25,6 @@ export const catalogEntries: readonly CatalogEntry[] = [
 	...inspirationSources,
 ];
 
-const entryBySlug = new Map(catalogEntries.map((entry) => [entry.slug, entry]));
-
 const DETAIL_PREFIX = {
 	component: "/library",
 	skill: "/skills",
@@ -44,10 +42,6 @@ export function entryPath({
 	type,
 }: Pick<CatalogEntry, "slug" | "type">): string {
 	return `${DETAIL_PREFIX[type]}/${slug}`;
-}
-
-export function getEntry(slug: string): CatalogEntry | undefined {
-	return entryBySlug.get(slug);
 }
 
 export function getComponentLibrary(
