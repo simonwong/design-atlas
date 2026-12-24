@@ -28,6 +28,12 @@ function option(search: Record<string, string>, key: string, value: string) {
 		?.options.find((item) => item.value === value);
 }
 
+function formats(search: Record<string, string>) {
+	return facetViews("inspiration", search)[0]?.options.map(
+		({ value }) => value
+	);
+}
+
 describe("search params", () => {
 	it("keeps valid values in order and drops the rest", () => {
 		expect(
@@ -150,6 +156,12 @@ describe(facetViews, () => {
 			?.options ?? []) {
 			expect(count).toBe(slugs({ ...search, type: value }).length);
 		}
+	});
+
+	it("leaves out options that no entry has, except a selected one", () => {
+		expect(formats({})).not.toContain("motion");
+		expect(formats({ format: "sound" })).toContain("websites");
+		expect(formats({ format: "motion" })).toContain("motion");
 	});
 
 	it("disables options without results, except a selected one", () => {

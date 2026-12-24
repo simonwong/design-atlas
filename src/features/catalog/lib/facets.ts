@@ -229,10 +229,19 @@ export function facetViews(type: EntryType, search: FacetSearch): FacetView[] {
 	return facetsByType[type].map((facet) => {
 		const selected = selectedValues(search, facet.key);
 		const others = filterEntries(type, { ...search, [facet.key]: undefined });
+		// Leaves out options that no entry of the section has, whatever the
+		// filters. One picked through the URL stays, so it can be turned off.
+		const used = new Set([
+			...selected,
+			...catalogEntries
+				.filter((entry) => entry.type === type)
+				.flatMap((entry) => facet.valuesOf(entry)),
+		]);
+		const options = facet.options.filter(({ value }) => used.has(value));
 		return {
 			key: facet.key,
 			label: facet.label,
-			options: facet.options.map((option) => {
+			options: options.map((option) => {
 				const count = others.filter((entry) =>
 					facet.valuesOf(entry).includes(option.value)
 				).length;
