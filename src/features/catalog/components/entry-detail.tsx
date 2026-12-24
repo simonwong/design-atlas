@@ -148,7 +148,6 @@ function UpstreamLinks({
 			</OutboundLink>
 			{"repo" in entry && entry.repo ? (
 				<a
-					aria-label={`${entry.name} on GitHub (opens in a new tab)`}
 					className="inline-flex min-h-11 items-center gap-2 text-[15px] text-ink-2 transition-colors hover:text-accent-ink active:text-accent-ink"
 					href={entry.sourceUrl}
 					rel="noopener noreferrer"
@@ -160,7 +159,10 @@ function UpstreamLinks({
 						icon={GithubIcon}
 						strokeWidth={1.8}
 					/>
-					{starsNode}
+					<span>
+						{starsNode}
+						<span className="sr-only"> on GitHub (opens in a new tab)</span>
+					</span>
 				</a>
 			) : null}
 		</div>
