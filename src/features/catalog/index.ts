@@ -14,7 +14,6 @@ export { componentLibraries, designSkills, inspirationSources } from "./data";
 export {
 	catalogEntries,
 	entryPath,
-	getCaptures,
 	getCatalogSitemapEntries,
 	getComponentLibrary,
 	getDesignSkill,
