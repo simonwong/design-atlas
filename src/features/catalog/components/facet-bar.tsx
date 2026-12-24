@@ -131,19 +131,21 @@ function FacetMenu({
 	);
 }
 
-// The field keeps its own text. Each keystroke also updates the URL, which
-// comes back a moment later and must not overwrite what was typed since.
+// While someone types, the field keeps its own text: each keystroke also updates
+// the URL, which comes back a moment later and must not overwrite what was typed
+// since. At rest it shows the URL, because the bar and the sheet each have a
+// field for the same query.
 function QueryField({
 	className,
 	onQueryChange,
 	query,
 }: Pick<FacetBarProps, "onQueryChange" | "query"> & { className?: string }) {
-	const [draft, setDraft] = useState(query);
+	const [draft, setDraft] = useState<string | null>(null);
 	const [previousQuery, setPreviousQuery] = useState(query);
 	if (query !== previousQuery) {
 		setPreviousQuery(query);
 		if (query === "") {
-			setDraft("");
+			setDraft(null);
 		}
 	}
 	return (
@@ -153,13 +155,16 @@ function QueryField({
 			autoCorrect="off"
 			className={className}
 			enterKeyHint="search"
+			onBlur={() => {
+				setDraft(null);
+			}}
 			onChange={(event) => {
 				setDraft(event.target.value);
 				onQueryChange(event.target.value);
 			}}
 			placeholder="Filter by text"
 			type="search"
-			value={draft}
+			value={draft ?? query}
 		/>
 	);
 }
