@@ -9,16 +9,19 @@ import { cn } from "@/lib/utils";
 
 import {
 	activeFilters,
+	clearFilters,
 	facetViews,
 	filterEntries,
 	removeFilter,
 	removeLastFilter,
 	setQuery,
+	setSort,
 	toggleFilter,
 } from "../lib/facets";
 import type { CatalogEntry, EntryType } from "../schemas";
 import type { FacetSearch } from "../search-params";
 import { FacetBar } from "./facet-bar";
+import { SortMenu } from "./sort-menu";
 
 const NOUNS = {
 	component: ["library", "libraries"],
@@ -26,13 +29,12 @@ const NOUNS = {
 	inspiration: ["source", "sources"],
 } as const satisfies Record<EntryType, readonly [string, string]>;
 
-// How each section is sorted, said above the results. Inspiration has no order
-// worth naming.
-const ORDER = {
-	component: "Most GitHub stars first",
-	skill: "Most GitHub stars first",
-	inspiration: null,
-} as const satisfies Record<EntryType, string | null>;
+// Inspiration sources have no stars to sort by.
+const SORTABLE = {
+	component: true,
+	skill: true,
+	inspiration: false,
+} as const satisfies Record<EntryType, boolean>;
 
 const LAYOUTS = {
 	component:
@@ -94,7 +96,9 @@ export function CatalogBrowser({
 				activeCount={filters.length}
 				facets={facetViews(type, search)}
 				onClear={(key) => {
-					onSearchChange(key ? { ...search, [key]: undefined } : {});
+					onSearchChange(
+						key ? { ...search, [key]: undefined } : clearFilters(search)
+					);
 				}}
 				onQueryChange={(query) => {
 					onSearchChange(setQuery(search, query));
@@ -149,7 +153,7 @@ export function CatalogBrowser({
 								<Button
 									className="pointer-coarse:h-10"
 									onClick={() => {
-										clearFrom(0, {});
+										clearFrom(0, clearFilters(search));
 									}}
 									size="sm"
 									variant="ghost"
@@ -159,10 +163,15 @@ export function CatalogBrowser({
 							</li>
 						</ul>
 					) : null}
-					{ORDER[type] && entries.length > 1 ? (
-						<p className="ml-auto shrink-0 text-muted-foreground max-md:hidden">
-							{ORDER[type]}
-						</p>
+					{SORTABLE[type] && entries.length > 1 ? (
+						<div className="ml-auto shrink-0">
+							<SortMenu
+								onSortChange={(sort) => {
+									onSearchChange(setSort(search, sort));
+								}}
+								sort={search.sort}
+							/>
+						</div>
 					) : null}
 				</div>
 				{entries.length > 0 ? (
@@ -192,7 +201,7 @@ export function CatalogBrowser({
 							</Button>
 							<Button
 								onClick={() => {
-									clearFrom(0, {});
+									clearFrom(0, clearFilters(search));
 								}}
 								variant="outline"
 							>

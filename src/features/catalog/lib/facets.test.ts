@@ -4,14 +4,16 @@ import {
 	componentSearchSchema,
 	inspirationSearchSchema,
 } from "../search-params";
-import { catalogEntries } from "./entries";
+import { catalogEntries, getRepoSnapshot } from "./entries";
 import {
 	activeFilters,
+	clearFilters,
 	facetViews,
 	filterEntries,
 	removeLastFilter,
 	sectionSeo,
 	setQuery,
+	setSort,
 	toggleFilter,
 } from "./facets";
 
@@ -71,7 +73,7 @@ describe(filterEntries, () => {
 
 	it("combines facets with AND", () => {
 		const both = slugs({ delivery: "package", license: "apache-2.0" });
-		expect(both).toStrictEqual(["heroui", "react-aria"]);
+		expect(both).toStrictEqual(["react-aria", "heroui"]);
 	});
 
 	it("counts an agent skill with or without a public install command", () => {
@@ -94,6 +96,41 @@ describe(filterEntries, () => {
 		);
 		expect(total).toStrictEqual([16, 4, 6]);
 		expect(catalogEntries).toHaveLength(26);
+	});
+});
+
+describe("order", () => {
+	it("shows the latest entries first by default", () => {
+		const ids = filterEntries("component", {}).map(({ id }) => id);
+		// oxlint-disable-next-line unicorn/no-array-sort -- sorts a copy; toSorted is not in our lib target
+		expect(ids).toStrictEqual([...ids].sort((a, b) => b.localeCompare(a)));
+		expect(ids[0]).toBe("C-016");
+	});
+
+	it("puts the most stars first on request, without a repository last", () => {
+		const entries = filterEntries("component", { sort: "popular" });
+		const stars = entries.map((entry) => getRepoSnapshot(entry)?.stars ?? -1);
+		// oxlint-disable-next-line unicorn/no-array-sort -- sorts a copy; toSorted is not in our lib target
+		expect(stars).toStrictEqual([...stars].sort((a, b) => b - a));
+		expect(entries.at(-1)?.slug).toBe("gelatin-ui");
+		expect(entries).toHaveLength(filterEntries("component", {}).length);
+	});
+
+	it("is no filter: it is not listed and outlives clearing", () => {
+		const search = { license: "mit", sort: "popular" };
+		expect(
+			activeFilters("component", search).map(({ key }) => key)
+		).toStrictEqual(["license"]);
+		expect(clearFilters(search)).toStrictEqual({ sort: "popular" });
+		expect(setSort(search, undefined)).toStrictEqual({ license: "mit" });
+		expect(sectionSeo("component", "/components", search)).toStrictEqual({
+			path: "/components",
+			noindex: false,
+		});
+	});
+
+	it("ignores an unknown order in the URL", () => {
+		expect(componentSearchSchema.parse({ sort: "x" }).sort).toBeUndefined();
 	});
 });
 

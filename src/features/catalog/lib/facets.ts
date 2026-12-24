@@ -1,7 +1,7 @@
 import type { CatalogEntry, EntryType } from "../schemas";
 import { agentOptions, baseOptions } from "../search-params";
 import type { FacetSearch } from "../search-params";
-import { catalogEntries } from "./entries";
+import { byPopularity, catalogEntries } from "./entries";
 import {
 	cardFacts,
 	DELIVERY_LABELS,
@@ -208,12 +208,13 @@ function matchesQuery(entry: CatalogEntry, query: string | undefined): boolean {
 		.every((word) => text.includes(word));
 }
 
-// Any selected option within a facet, all facets together.
+// Any selected option within a facet, all facets together. The latest entries
+// come first, unless the search asks for the popular ones.
 export function filterEntries(
 	type: EntryType,
 	search: FacetSearch
 ): CatalogEntry[] {
-	return catalogEntries.filter(
+	const entries = catalogEntries.filter(
 		(entry) =>
 			entry.type === type &&
 			matchesQuery(entry, search.q) &&
@@ -221,6 +222,7 @@ export function filterEntries(
 				matchesFacet(entry, facet, selectedValues(search, facet.key))
 			)
 	);
+	return search.sort === "popular" ? byPopularity(entries) : entries;
 }
 
 export function facetViews(type: EntryType, search: FacetSearch): FacetView[] {
@@ -261,6 +263,19 @@ export function toggleFilter(
 	}
 	const remaining = selected.filter((item) => item !== value).join(",");
 	return remaining ? { ...search, [key]: remaining } : rest;
+}
+
+// The order is not a filter, so it stays.
+export function clearFilters({ sort }: FacetSearch): FacetSearch {
+	return sort ? { sort } : {};
+}
+
+export function setSort(
+	search: FacetSearch,
+	sort: string | undefined
+): FacetSearch {
+	const { sort: _current, ...rest } = search;
+	return sort ? { ...rest, sort } : rest;
 }
 
 export function setQuery(search: FacetSearch, query: string): FacetSearch {

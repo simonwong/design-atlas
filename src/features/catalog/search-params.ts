@@ -42,6 +42,9 @@ const queryParam = withFallback(
 	ABSENT
 );
 
+// Without it, the latest entries come first.
+const sortParam = withFallback(z.optional(z.literal("popular")), ABSENT);
+
 export const componentSearchSchema = z.object({
 	type: facetParam(libraryKinds),
 	delivery: facetParam(deliveryModels),
@@ -50,6 +53,7 @@ export const componentSearchSchema = z.object({
 	agent: facetParam(agentOptions),
 	pricing: facetParam(pricingModels),
 	q: queryParam,
+	sort: sortParam,
 });
 
 export const skillSearchSchema = z.object({
@@ -57,6 +61,7 @@ export const skillSearchSchema = z.object({
 	agent: facetParam(agentOptions),
 	pricing: facetParam(pricingModels),
 	q: queryParam,
+	sort: sortParam,
 });
 
 export const inspirationSearchSchema = z.object({
@@ -66,5 +71,5 @@ export const inspirationSearchSchema = z.object({
 	q: queryParam,
 });
 
-// Any of the three, by facet key.
+// Any of the three, by facet key, with `q` and `sort`.
 export type FacetSearch = Readonly<Record<string, string | undefined>>;

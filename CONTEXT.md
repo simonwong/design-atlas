@@ -75,6 +75,14 @@ _Avoid_: screenshot, cover
 The number of GitHub stars of an entry's repository at a known time.
 _Avoid_: score, rating
 
+**Latest**:
+The default order of a list: the entry that joined the catalog last comes first.
+_Avoid_: featured, recommended, order added
+
+**Most popular**:
+The order by star count, highest first. Entries without a public repository come last.
+_Avoid_: trending, best
+
 **Snapshot**:
 The star counts saved when the site was built, shown whenever fresher ones are unavailable.
 _Avoid_: cache, backup

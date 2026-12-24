@@ -66,4 +66,12 @@ describe(CatalogBrowser, () => {
 			"Remove filter MIT"
 		);
 	});
+
+	it("keeps the chosen order when all filters are cleared", () => {
+		render(<Harness initial={{ license: "mit", sort: "popular" }} />);
+		click("Clear all filters");
+		expect(screen.getByRole("combobox", { name: "Sort" }).textContent).toBe(
+			"Most popular"
+		);
+	});
 });

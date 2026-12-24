@@ -41,26 +41,25 @@ export const skillCopy: SkillCopy = import.meta.env.SSR
 	? skillCopySchema.parse(skillCopyJson)
 	: skillCopyJson;
 
-// Lists show the most starred first. The order comes from the snapshot, so a
-// live count never moves a card. An entry without a repository goes last.
-function byStars<T extends { repo?: string }>(entries: readonly T[]): T[] {
-	const starsOf = ({ repo }: T) =>
-		repo ? (githubSnapshot.repos[repo]?.stars ?? 0) : -1;
-	// oxlint-disable-next-line unicorn/no-array-sort -- sorts a copy; toSorted is not in our lib target
-	return [...entries].sort((a, b) => starsOf(b) - starsOf(a));
+// Newest first. The files hold them in the order they were added, so a new entry
+// goes at the end there.
+function latestFirst<Entry>(entries: readonly Entry[]): readonly Entry[] {
+	// oxlint-disable-next-line unicorn/no-array-reverse -- reverses a copy; toReversed is not in our lib target
+	return [...entries].reverse();
 }
 
-export const componentLibraries: readonly ComponentLibrary[] = byStars(
+export const componentLibraries: readonly ComponentLibrary[] = latestFirst(
 	import.meta.env.SSR
 		? z.array(componentLibrarySchema).parse(componentInputs)
 		: componentInputs
 );
-export const designSkills: readonly DesignSkill[] = byStars(
+export const designSkills: readonly DesignSkill[] = latestFirst(
 	import.meta.env.SSR
 		? z.array(designSkillSchema).parse(skillInputs)
 		: skillInputs
 );
-export const inspirationSources: readonly InspirationSource[] = import.meta.env
-	.SSR
-	? z.array(inspirationSourceSchema).parse(inspirationInputs)
-	: inspirationInputs;
+export const inspirationSources: readonly InspirationSource[] = latestFirst(
+	import.meta.env.SSR
+		? z.array(inspirationSourceSchema).parse(inspirationInputs)
+		: inspirationInputs
+);

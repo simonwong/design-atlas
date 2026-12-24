@@ -115,6 +115,16 @@ export function getRepoSnapshot(entry: CatalogEntry): RepoSnapshot | undefined {
 		: undefined;
 }
 
+// Most stars first. Counts come from the snapshot, so a live count never moves
+// a card. Entries without a repository go last.
+export function byPopularity<Entry extends CatalogEntry>(
+	entries: readonly Entry[]
+): Entry[] {
+	const starsOf = (entry: Entry) => getRepoSnapshot(entry)?.stars ?? -1;
+	// oxlint-disable-next-line unicorn/no-array-sort -- sorts a copy; toSorted is not in our lib target
+	return [...entries].sort((a, b) => starsOf(b) - starsOf(a));
+}
+
 // The only repositories the star endpoint asks GitHub about.
 export const starredRepos: readonly RepoSnapshot[] = catalogEntries.flatMap(
 	(entry) => getRepoSnapshot(entry) ?? []

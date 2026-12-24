@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
 	component: HomePage,
 });
 
-// Libraries are sorted by stars. The first one with a recording gets the large
+// The latest come first. The first one with a recording gets the large
 // picture, the first of the others the small one, and the next nine follow.
 const large = componentLibraries.find(({ slug }) =>
 	getCaptures(slug).some(({ clip }) => clip)

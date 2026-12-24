@@ -52,7 +52,6 @@ const byName = catalogEntries.map((entry) => [entry.name, entry] as const);
 describe("catalog data", () => {
 	it("holds 16 libraries, 4 skills and 6 inspiration sources with permanent IDs", () => {
 		const ids = catalogEntries.map(({ id, slug }) => `${id} ${slug}`);
-		// The data is in display order.
 		expect(new Set(ids)).toStrictEqual(
 			new Set([
 				"C-001 shadcn-ui",
@@ -140,11 +139,11 @@ describe("licenses", () => {
 			)
 			.map(({ license, slug }) => [slug, license.label]);
 		expect(restricted).toStrictEqual([
-			["react-bits", "MIT + Commons Clause"],
+			["gelatin-ui", "MIT + Commons Clause"],
+			["rare-ui", "MIT + Commons Clause + Attribution"],
 			["transitions-dev", "Source-available"],
 			["animate-ui", "MIT + Commons Clause"],
-			["rare-ui", "MIT + Commons Clause + Attribution"],
-			["gelatin-ui", "MIT + Commons Clause"],
+			["react-bits", "MIT + Commons Clause"],
 		]);
 	});
 

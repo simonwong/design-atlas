@@ -1,6 +1,7 @@
 import type { ComponentLibraryInput } from "../schemas";
 
-// Component libraries, C-001 to C-016. IDs and slugs are permanent.
+// Component libraries, C-001 to C-016, in the order they were added. Add new
+// ones at the end: the site shows the latest first. IDs and slugs are permanent.
 export const componentInputs: readonly ComponentLibraryInput[] = [
 	{
 		type: "component",
