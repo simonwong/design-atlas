@@ -45,4 +45,18 @@ pnpm run deploy   # `pnpm deploy` is a pnpm builtin, not this script
 
 See [`docs/architectures/deployment.md`](./docs/architectures/deployment.md). Contributors and coding agents start at [`AGENTS.md`](./AGENTS.md).
 
-The vendored skills in `.agents/skills/` are MIT ([license](./.agents/skills/LICENSE-mattpocock-skills)).
+## License
+
+Each part of this repository has its own terms:
+
+| Part | Terms |
+| --- | --- |
+| Code | [MIT](./LICENSE) |
+| Texts: the descriptions, reviews and guideline summaries in `src/features/*/data/`, the copy of the pages, and `docs/` | [CC BY 4.0](./LICENSE-CONTENT). Credit "DesignAtlas.dev" with a link to <https://designatlas.dev> |
+| Design tokens copied or downloaded from the site (`DESIGN.md`, CSS, Tailwind, DTCG) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): use them in any project, no credit needed |
+| Pictures in `public/captures/` and `public/share/` | Not licensed here. They belong to the projects they show |
+| The DesignAtlas name, logo, icons and `public/og.png` | All rights reserved. Do not present a copy as DesignAtlas |
+| Inter font in `src/fonts/` | [SIL OFL 1.1](./src/fonts/inter-LICENSE.txt) |
+| Vendored skills in `.agents/skills/` | [MIT, Matt Pocock](./.agents/skills/LICENSE-mattpocock-skills) |
+
+The guidelines are independent summaries. The names and trademarks of the projects and companies in the atlas belong to their owners.

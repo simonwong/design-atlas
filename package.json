@@ -1,7 +1,7 @@
 {
 	"name": "design-atlas",
 	"private": true,
-	"license": "UNLICENSED",
+	"license": "(MIT AND CC-BY-4.0)",
 	"type": "module",
 	"sideEffects": [
 		"**/*.css"
