@@ -13,6 +13,11 @@ import {
 
 export const baseOptions = [...primitiveBases, "none"] as const;
 export const agentOptions = ["shadcn-cli", "mcp", "llms-txt", "skill"] as const;
+// Skill packs and inspiration sources install no components and no extra skill.
+export const siteAgentOptions = [
+	"mcp",
+	"llms-txt",
+] as const satisfies readonly (typeof agentOptions)[number][];
 
 const ABSENT = undefined;
 
@@ -58,7 +63,7 @@ export const componentSearchSchema = z.object({
 
 export const skillSearchSchema = z.object({
 	use: facetParam(skillUseCases),
-	agent: facetParam(agentOptions),
+	agent: facetParam(siteAgentOptions),
 	pricing: facetParam(pricingModels),
 	q: queryParam,
 	sort: sortParam,
@@ -66,7 +71,7 @@ export const skillSearchSchema = z.object({
 
 export const inspirationSearchSchema = z.object({
 	format: facetParam(inspirationFormats),
-	agent: facetParam(agentOptions),
+	agent: facetParam(siteAgentOptions),
 	pricing: facetParam(pricingModels),
 	q: queryParam,
 });

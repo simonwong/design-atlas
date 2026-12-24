@@ -1,5 +1,5 @@
 import type { CatalogEntry, EntryType } from "../schemas";
-import { agentOptions, baseOptions } from "../search-params";
+import { agentOptions, baseOptions, siteAgentOptions } from "../search-params";
 import type { FacetSearch } from "../search-params";
 import { byPopularity, catalogEntries } from "./entries";
 import {
@@ -140,7 +140,7 @@ export const facetsByType: Record<EntryType, readonly [Facet, ...Facet[]]> = {
 			],
 			valuesOf: (entry) => (entry.type === "skill" ? entry.useCases : []),
 		},
-		agentFacet(["mcp", "llms-txt"]),
+		agentFacet(siteAgentOptions),
 		pricingFacet,
 	],
 	inspiration: [
@@ -157,7 +157,7 @@ export const facetsByType: Record<EntryType, readonly [Facet, ...Facet[]]> = {
 			],
 			valuesOf: (entry) => (entry.type === "inspiration" ? entry.formats : []),
 		},
-		agentFacet(["mcp", "llms-txt"]),
+		agentFacet(siteAgentOptions),
 		pricingFacet,
 	],
 };

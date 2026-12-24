@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
 	componentSearchSchema,
 	inspirationSearchSchema,
+	skillSearchSchema,
 } from "../search-params";
 import { catalogEntries, getRepoSnapshot } from "./entries";
 import {
@@ -44,6 +45,14 @@ describe("search params", () => {
 		const search = componentSearchSchema.parse(raw);
 		expect(Object.values(search).filter(Boolean)).toStrictEqual([]);
 	});
+
+	it.each([skillSearchSchema, inspirationSearchSchema])(
+		"drops agent options the section does not offer",
+		(schema) => {
+			expect(schema.parse({ agent: "shadcn-cli,mcp,skill" }).agent).toBe("mcp");
+			expect(schema.parse({ agent: "shadcn-cli" }).agent).toBeUndefined();
+		}
+	);
 
 	it("accepts a query the router parsed as a number", () => {
 		expect(inspirationSearchSchema.parse({ q: 3 }).q).toBe("3");
