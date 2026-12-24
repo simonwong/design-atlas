@@ -165,65 +165,10 @@ function NavigationBar(props: PatternProps) {
 	);
 }
 
-function CommandList(props: PatternProps) {
-	return (
-		<div className="overflow-hidden rounded-(--radius-panel) border border-border bg-card shadow-(--shadow-overlay)">
-			<p className="flex items-center justify-between border-b border-border px-4 py-3 text-sm text-muted-foreground">
-				Go to
-				<kbd className="rounded-(--radius-badge) border border-border px-1.5 [font-family:var(--font-mono)] text-xs leading-5">
-					⌘K
-				</kbd>
-			</p>
-			<ItemList
-				{...props}
-				className="flex flex-col p-1.5"
-				itemClassName="flex h-8 items-center justify-between rounded-(--radius-control) px-2.5 text-sm hover:bg-muted aria-pressed:bg-accent-tint aria-pressed:text-accent-ink"
-			>
-				{(item) => (
-					<>
-						{item}
-						<kbd className="[font-family:var(--font-mono)] text-xs text-muted-foreground">
-							G {item.charAt(0)}
-						</kbd>
-					</>
-				)}
-			</ItemList>
-		</div>
-	);
-}
-
-function IndexHeader(props: PatternProps) {
-	return (
-		// A white page on a tonal plate, so the page needs no edge of its own.
-		<div className="rounded-(--radius-panel) bg-muted p-3">
-			<div className="overflow-hidden rounded-(--radius-control) bg-background">
-				<ItemList
-					{...props}
-					className="flex h-15 items-stretch gap-1 px-1.5"
-					itemClassName="rounded-full px-2.5 text-sm text-muted-foreground hover:text-foreground focus-visible:[outline-offset:-2px]! aria-pressed:font-medium aria-pressed:text-foreground"
-				>
-					{(item) => item}
-				</ItemList>
-				<div className="flex flex-col gap-5 p-4 pt-3">
-					<p
-						className="[font-family:var(--font-display)] text-(length:--text-heading) leading-(--leading-heading) font-(--weight-heading) tracking-(--tracking-heading)"
-						style={{ fontStretch: "var(--stretch-heading)" }}
-					>
-						{props.active}
-					</p>
-					<ContentLines />
-				</div>
-			</div>
-		</div>
-	);
-}
-
 const PATTERNS = {
 	"tab-bar": TabBar,
 	"url-tabs": UrlTabs,
 	"navigation-bar": NavigationBar,
-	"command-list": CommandList,
-	"index-header": IndexHeader,
 } as const satisfies Record<
 	Navigation["pattern"],
 	(props: PatternProps) => ReactNode

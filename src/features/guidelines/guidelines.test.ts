@@ -1,6 +1,3 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-
 import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 
@@ -22,7 +19,7 @@ import {
 	guidelines as summaries,
 } from "./lib/guidelines";
 import { panelClass } from "./lib/panel-class";
-import { cssVariables, distinctColors, easingToCss } from "./lib/tokens";
+import { cssVariables, distinctColors } from "./lib/tokens";
 import { guidelineSchema } from "./schemas";
 
 const cases = guidelines.map((guideline) => ({ ...guideline, guideline }));
@@ -54,28 +51,14 @@ function between(text: string, start: string, end: string): string {
 	return text.slice(from, text.indexOf(end, from));
 }
 
-const atlas = getGuideline("swiss-editorial-atlas");
-
-function siteCss(): string {
-	return readFileSync(path.join(process.cwd(), "src/styles.css"), "utf-8");
-}
-
-// Value of a custom property in src/styles.css, with rem as px.
-function siteToken(name: string): string {
-	const value = between(siteCss(), `\t--${name}: `, ";").trim();
-	return value.endsWith("rem") ? `${Number(value.slice(0, -3)) * 16}px` : value;
-}
-
 describe("guideline data", () => {
-	it("has G-01 to G-05 in order, with unique slugs", () => {
+	it("has G-01 to G-03 in order, with unique slugs", () => {
 		expect(guidelines.map(({ id }) => id)).toStrictEqual([
 			"G-01",
 			"G-02",
 			"G-03",
-			"G-04",
-			"G-05",
 		]);
-		expect(new Set(guidelines.map(({ slug }) => slug)).size).toBe(5);
+		expect(new Set(guidelines.map(({ slug }) => slug)).size).toBe(3);
 	});
 
 	it.each(cases)("$id passes the schema and length limits", ({ guideline }) => {
@@ -115,52 +98,6 @@ describe("guideline data", () => {
 
 	it.each(cases)("$id has the motion token its sheet uses", ({ tokens }) => {
 		expect(tokens.motion.map(({ name }) => name)).toContain("state-change");
-	});
-
-	it("keeps G-05 equal to the site's own tokens", () => {
-		const css = siteCss();
-		// The site darkens its hover with opacity, so it has no such token.
-		const shared = colorRoles.filter((role) => role !== "primary-hover");
-		expect(shared.map((role) => atlas?.tokens.colors[role].hex)).toStrictEqual(
-			shared.map((role) =>
-				between(css, `\t--${role}: `, ";").trim().toUpperCase()
-			)
-		);
-		expect(atlas?.tokens.colors["accent-ink"].hex).toBe("#2338E0");
-		expect(atlas?.tokens.fonts.sans).toContain("Inter");
-		expect(atlas?.tokens.fonts.mono).toContain("Geist Mono");
-	});
-
-	it.each([
-		["panel", "radius-2xl"],
-		["control", "radius"],
-		["field", "radius"],
-		["badge", "radius-sm"],
-	] as const)("keeps the G-05 %s radius equal to --%s", (key, token) => {
-		const documented = `${atlas?.tokens.radiusPx[key]}px`;
-		expect(documented).toBe(siteToken(token));
-		// The prose repeats the number, so it can go stale on its own.
-		expect(atlas?.rationale.shapes).toContain(documented);
-	});
-
-	it.each([
-		["state-change", "default-transition-timing-function"],
-		["surface-enter", "ease-out"],
-		["move", "ease-in-out"],
-		["sheet", "ease-drawer"],
-	])("keeps the G-05 %s curve equal to --%s", (name, token) => {
-		const motion = atlas?.tokens.motion.find((item) => item.name === name);
-		expect(motion && easingToCss(motion.easing)).toBe(siteToken(token));
-		expect(atlas?.rationale.motion).toContain(`${motion?.durationMs}ms`);
-	});
-
-	it("keeps the G-05 state change as long as the site's default", () => {
-		const motion = atlas?.tokens.motion.find(
-			({ name }) => name === "state-change"
-		);
-		expect(`${motion?.durationMs}ms`).toBe(
-			siteToken("default-transition-duration")
-		);
 	});
 
 	it.each(cases)("$id shows its resting panel against the page", (entry) => {
@@ -316,9 +253,15 @@ describe(distinctColors, () => {
 		}
 	);
 
-	it("drops dark surfaces that look the same", () => {
-		const dark = getGuideline("precision-dark-system");
-		const strip = dark ? distinctColors(dark.tokens) : [];
+	it("drops surfaces that look the same", () => {
+		const [guideline] = guidelines;
+		if (!guideline) {
+			throw new Error("No guidelines");
+		}
+		const tokens = structuredClone(guideline.tokens);
+		tokens.colors.background.hex = "#0B0C0F";
+		tokens.colors.card.hex = "#111216";
+		const strip = distinctColors(tokens);
 		expect(strip).toContain("#0B0C0F");
 		expect(strip).not.toContain("#111216");
 	});

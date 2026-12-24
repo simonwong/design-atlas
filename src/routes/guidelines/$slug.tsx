@@ -11,14 +11,14 @@ import { OutboundLink } from "@/features/catalog";
 import {
 	getGuideline,
 	GuidelineExports,
+	GuidelineCard,
 	GuidelineFile,
-	GuidelineRow,
 	guidelines,
 	GuidelineSheet,
 } from "@/features/guidelines";
 import { formatDay } from "@/lib/format-day";
 import { webPageJsonLd } from "@/lib/json-ld";
-import { absoluteUrl, seo } from "@/lib/seo";
+import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 import { missingSeo } from "../-components/entry-seo";
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/guidelines/$slug")({
 					about: [
 						{
 							name: guideline.name,
-							url: guideline.sourceUrl ?? absoluteUrl(path),
+							url: guideline.sourceUrl,
 						},
 					],
 					dateModified: guideline.checkedOn,
@@ -103,18 +103,13 @@ function GuidelinePage() {
 							>
 								{formatDay(guideline.checkedOn)}
 							</time>
-							.
-							{guideline.sourceUrl ? (
-								<>
-									{" "}
-									<OutboundLink
-										className={bodyLinkClass}
-										href={guideline.sourceUrl}
-									>
-										Read the original
-									</OutboundLink>
-								</>
-							) : null}
+							.{" "}
+							<OutboundLink
+								className={bodyLinkClass}
+								href={guideline.sourceUrl}
+							>
+								Read the original
+							</OutboundLink>
 						</p>
 					</div>
 					<GuidelineSheet
@@ -149,10 +144,10 @@ function GuidelinePage() {
 
 			<section>
 				<h2 className={cn(sectionHeadingClass, "mb-7")}>Other guidelines</h2>
-				<ul className="divide-y border-y">
+				<ul className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
 					{others.map((other) => (
-						<li key={other.id}>
-							<GuidelineRow guideline={other} />
+						<li className="min-w-0" key={other.id}>
+							<GuidelineCard guideline={other} />
 						</li>
 					))}
 				</ul>

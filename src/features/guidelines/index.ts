@@ -1,9 +1,8 @@
-// Public surface of the guidelines feature: five design systems, each a live
+// Public surface of the guidelines feature: published design systems, each a live
 // sheet and a set of exports built from one token source.
 
 export { GuidelineCard } from "./components/guideline-card";
 export { GuidelineFile } from "./components/guideline-file";
-export { GuidelineRow } from "./components/guideline-row";
 export { GuidelineExports } from "./components/guideline-exports";
 export { GuidelineSheet } from "./components/guideline-sheet";
 export { toDesignMd } from "./lib/exports";

@@ -25,8 +25,6 @@ export const navigationPatterns = [
 	"tab-bar",
 	"url-tabs",
 	"navigation-bar",
-	"command-list",
-	"index-header",
 ] as const;
 
 export type ColorRole = (typeof colorRoles)[number];

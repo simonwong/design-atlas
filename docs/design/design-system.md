@@ -2,7 +2,7 @@
 
 The rules behind [`src/styles.css`](../../src/styles.css). Keep the two in sync. The site is a picture wall: real captures of each library carry the color, and the interface around them stays white, black and gray.
 
-`src/styles.test.ts` checks the contrast of every color pair in use. Guideline `G-05` in `src/features/guidelines/` publishes these tokens, and its test fails when the two differ.
+`src/styles.test.ts` checks the contrast of every color pair in use.
 
 ## Color
 

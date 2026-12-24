@@ -4,7 +4,6 @@ import {
 	Home01Icon,
 	Image01Icon,
 	MusicNote01Icon,
-	Search01Icon,
 	StarIcon,
 	Tick02Icon,
 	UserIcon,
@@ -17,7 +16,7 @@ import { cn } from "@/lib/utils";
 import type { DesignGuidelineTokens } from "../schemas";
 
 // One small screen per system, drawn with its own colors, type and shapes, so
-// the five cards are told apart at a glance. Decoration: the card's link is
+// the cards are told apart at a glance. Decoration: the card's link is
 // `aria-hidden` here. One spacing unit is 1cqw; write
 // other lengths in cqw (1px = 0.25cqw).
 
@@ -178,122 +177,10 @@ function TonalScreen() {
 	);
 }
 
-// Precision dark: the command menu, hairline rows with their shortcuts.
-function CommandMenu() {
-	const rows = [
-		["ATL-318", "Importer drops empty rows", "↵"],
-		["ATL-302", "Assign to cycle", "C"],
-		["ATL-297", "Set priority", "P"],
-		["ATL-291", "Copy branch name", "⌘."],
-	];
-	return (
-		<div className="h-full px-7 pt-7">
-			<div className="overflow-hidden rounded-[2.5cqw] border border-input/70 bg-card shadow-[0_4cqw_12cqw_-2cqw_rgb(0_0_0/60%)]">
-				<div className="flex h-11 items-center gap-2.5 border-b px-3.5 text-[3.6cqw] text-muted-foreground">
-					<Icon className="size-4" icon={Search01Icon} />
-					<span className="flex-1">Type a command</span>
-					<span className="rounded-[1cqw] border px-1.5 [font-family:var(--font-mono)] text-[2.9cqw] leading-5">
-						⌘K
-					</span>
-				</div>
-				{rows.map(([id, label, key], index) => (
-					<div
-						className={cn(
-							"flex h-9.5 items-center gap-3 border-b px-3.5 text-[3.4cqw] last:border-b-0",
-							index === 0 && "bg-accent-tint text-accent-ink"
-						)}
-						key={id}
-					>
-						<span
-							className={cn(
-								"[font-family:var(--font-mono)] text-[2.8cqw]",
-								index > 0 && "text-muted-foreground"
-							)}
-						>
-							{id}
-						</span>
-						<span className="flex-1">{label}</span>
-						<span className="[font-family:var(--font-mono)] text-[2.8cqw] text-muted-foreground">
-							{key}
-						</span>
-					</div>
-				))}
-			</div>
-		</div>
-	);
-}
-
-// Swiss editorial: a frosted header, one filled filter pill and a row of tonal
-// cards. The small controls on the cards bring the only color.
-function CatalogGrid() {
-	const cards = [
-		{
-			label: "Buttons",
-			drawing: (
-				<span className="flex h-7 items-center rounded-[2cqw] bg-primary px-3 text-[2.8cqw] font-medium text-primary-foreground">
-					Continue
-				</span>
-			),
-		},
-		{
-			label: "Switches",
-			drawing: (
-				<span className="flex h-7 w-12 items-center justify-end rounded-full bg-accent-ink p-1">
-					<span className="size-5 rounded-full bg-background" />
-				</span>
-			),
-		},
-		{
-			label: "Sliders",
-			drawing: (
-				<span className="flex h-1.5 w-16 items-center rounded-full bg-foreground/15">
-					<span className="h-full w-9 rounded-full bg-foreground" />
-					<span className="-ml-1.5 size-4 rounded-full bg-background shadow-[0_0.5cqw_1.5cqw_rgb(0_0_0/24%)]" />
-				</span>
-			),
-		},
-	];
-	return (
-		<div className="flex h-full flex-col px-7 pt-5">
-			<div className="flex items-center gap-4 text-[3.1cqw] text-muted-foreground">
-				<span className="size-4 rounded-[1.1cqw] bg-foreground" />
-				<span className="font-medium text-foreground">Components</span>
-				<span>Guidelines</span>
-				<span className="ml-auto flex h-6.5 w-22 items-center gap-1.5 rounded-full bg-muted px-2.5 text-[2.7cqw]">
-					<Icon className="size-3" icon={Search01Icon} />
-					Search
-				</span>
-			</div>
-			<p className="mt-5.5 font-(family-name:--font-display) text-[9.5cqw] leading-none font-semibold tracking-[-0.035em]">
-				See it first
-			</p>
-			<div className="mt-4 flex items-center gap-1 text-[2.9cqw]">
-				<span className="flex h-6.5 items-center rounded-full bg-primary px-3 text-primary-foreground">
-					All
-				</span>
-				<span className="px-3">Full sets</span>
-				<span className="px-3">Unstyled</span>
-			</div>
-			<div className="mt-3.5 grid grid-cols-3 gap-3 text-[3.1cqw] font-medium">
-				{cards.map(({ drawing, label }) => (
-					<span className="flex flex-col gap-2" key={label}>
-						<span className="grid h-18 place-items-center rounded-[3cqw] bg-muted">
-							{drawing}
-						</span>
-						{label}
-					</span>
-				))}
-			</div>
-		</div>
-	);
-}
-
 const VIGNETTES = {
 	"tab-bar": GroupedList,
 	"url-tabs": CommandRow,
 	"navigation-bar": TonalScreen,
-	"command-list": CommandMenu,
-	"index-header": CatalogGrid,
 } as const satisfies Record<
 	DesignGuidelineTokens["navigation"]["pattern"],
 	() => ReactNode

@@ -103,8 +103,8 @@ export const guidelineSchema = z.object({
 	slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u),
 	name: z.string().min(1),
 	attributionNote: z.string().min(1),
-	// Published source; absent for the atlas's own system.
-	sourceUrl: z.url().optional(),
+	// The published source.
+	sourceUrl: z.url(),
 	// Day the values were last compared with the source.
 	checkedOn: z.iso.date(),
 	// Whose guidelines these are, for lists.

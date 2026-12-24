@@ -4,7 +4,7 @@ A curated atlas of UI component libraries, design guidelines and AI skills: <htt
 
 The catalog is a typed registry in the repository. There is no database, no accounts and no mandatory binding: content ships with the code and is served by one Cloudflare Worker.
 
-**Status:** in development. The catalog (16 libraries, 4 skill packs, 5 inspiration sources), five design guidelines and search are built. The site is not deployed yet.
+**Status:** in development. The catalog (16 libraries, 4 skill packs, 5 inspiration sources), three design guidelines and search are built. The site is not deployed yet.
 
 ## Stack
 
