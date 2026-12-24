@@ -103,7 +103,7 @@ Inter (400–700) and Geist Mono come from [`src/fonts.css`](../../src/fonts.css
 
 ## Components
 
-- `src/components/ui/`: primitives (alert, button, input, tabs).
+- `src/components/ui/`: primitives (button, input, tabs).
 - `src/components/atlas/`: the site's chrome. It imports no feature and takes data as props.
 
 | Component | Note |
