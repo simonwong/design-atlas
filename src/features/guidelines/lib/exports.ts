@@ -20,7 +20,7 @@ export function toCssVariables(guideline: Guideline): string {
 		([name, value]) => `  ${name}: ${value};`
 	);
 	return [
-		`/* ${guideline.name}, ${guideline.id} on DesignAtlas.dev`,
+		`/* ${guideline.name}, from DesignAtlas.dev`,
 		`   ${guideline.attributionNote} */`,
 		":root {",
 		`  color-scheme: ${guideline.tokens.scheme};`,
@@ -69,7 +69,7 @@ export function toTailwindTheme(guideline: Guideline): string {
 		]),
 	];
 	return [
-		`/* ${guideline.name}, ${guideline.id} on DesignAtlas.dev */`,
+		`/* ${guideline.name}, from DesignAtlas.dev */`,
 		"@theme inline {",
 		...lines.map((line) => (line ? `  ${line}` : "")),
 		"}",
@@ -119,7 +119,7 @@ export function toDtcgJson(guideline: Guideline): string {
 	);
 
 	const document = {
-		$description: `${guideline.name} (${guideline.id}). ${guideline.attributionNote}`,
+		$description: `${guideline.name}. ${guideline.attributionNote}`,
 		color: {
 			$type: "color",
 			...Object.fromEntries(

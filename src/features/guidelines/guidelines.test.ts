@@ -117,6 +117,12 @@ describe("exports", () => {
 		}
 	});
 
+	it.each(cases)("$id exports leave out the entry ID", ({ guideline }) => {
+		for (const { generate } of guidelineExports) {
+			expect(generate(guideline)).not.toContain(guideline.id);
+		}
+	});
+
 	it.each(cases)("$id has a complete :root block", ({ guideline }) => {
 		const css = toCssVariables(guideline);
 		const style = document.createElement("style");
