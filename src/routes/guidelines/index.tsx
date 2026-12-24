@@ -6,7 +6,7 @@ import { collectionPageJsonLd } from "@/lib/json-ld";
 import { seo } from "@/lib/seo";
 
 const PATH = "/guidelines";
-const DESCRIPTION = `${guidelines.length} design guidelines shown as working screens: Apple's Human Interface Guidelines, Material Design 3 and Vercel's web rules, each with a DESIGN.md for coding agents.`;
+const DESCRIPTION = `${guidelines.length} design guidelines as working screens: Apple's Human Interface Guidelines, Material Design 3 and Vercel's web rules, each with a DESIGN.md for coding agents.`;
 
 export const Route = createFileRoute("/guidelines/")({
 	head: () =>
