@@ -34,7 +34,7 @@ export default defineConfig((ctx) => {
 	return {
 		worker: {
 			name: "design-atlas",
-			entrypoint: "@tanstack/react-start/server-entry",
+			entrypoint: "./src/server.ts",
 			compatibilityDate: "2026-09-30",
 			// node:* built-ins for the SSR runtime; also fills process.env from
 			// the bindings below.

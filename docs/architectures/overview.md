@@ -14,6 +14,7 @@ A server-rendered TanStack Start app on one Cloudflare Worker. The catalog is a 
 - Redirects belong in `beforeLoad`, not in a loader. Loaders run while the route's code is loading; on Workers a redirect ends the request, the pending import never settles, and later requests to that route in the same isolate hang.
 - Raw endpoints use the file-route `server.handlers` form (see `src/routes/api/health.ts`). `/llms.txt` and `/guidelines/<slug>/DESIGN.md` are such routes and are built from the registry.
 - `src/routes/$.tsx` catches unmatched URLs, so a 404 gets its own head instead of the home page's.
+- `src/server.ts` is the entry of the Worker. It lets a page request through whose `Accept` header names no HTML; TanStack Start would answer it with a 500.
 - `src/router.tsx` sets `PageError` as the default error component.
 - Work that should outlive the response goes through `waitUntil()` in `src/lib/cloudflare.server.ts`.
 
