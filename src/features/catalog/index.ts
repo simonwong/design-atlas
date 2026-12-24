@@ -26,7 +26,7 @@ export {
 } from "./lib/entries";
 export type { RepoSnapshot } from "./lib/entries";
 export { sectionSeo } from "./lib/facets";
-export { cardFacts, KIND_GROUPS, KIND_PLURALS } from "./lib/labels";
+export { cardFacts, KIND_GROUPS, KIND_LABELS } from "./lib/labels";
 export { packSkillCount, packSkillGroups } from "./lib/pack-skills";
 export type {
 	CatalogEntry,

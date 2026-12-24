@@ -29,7 +29,7 @@ export function llmsTxt(): string {
 				link(
 					"Components",
 					"/components",
-					`${componentLibraries.length} React component libraries, by type, how you get them, license and primitive base`
+					`${componentLibraries.length} React component libraries, by type, how you get them, license and what they are built on`
 				),
 				link(
 					"Guidelines",

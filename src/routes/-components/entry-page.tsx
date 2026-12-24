@@ -27,8 +27,8 @@ function others<Entry extends CatalogEntry>(
 	return entries.filter((other) => other.slug !== slug).slice(0, MAX_RELATED);
 }
 
-// Libraries of the same type. A type with one library has nothing to show, so
-// only the way back to the whole list is left.
+// Libraries of the same type, or the way back to the whole list when there are
+// none.
 function RelatedLibraries({ entry }: { entry: ComponentLibrary }) {
 	const [kind] = entry.kinds;
 	const sameKind = kind ? librariesOfKind(kind) : [];

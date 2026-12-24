@@ -3,27 +3,18 @@ import type { CatalogEntry, ComponentLibrary } from "../schemas";
 import { baseLibraryPath, entryPath, librariesBuiltOn } from "./entries";
 import { packSkillCount } from "./pack-skills";
 
+// One name for each type, the same on cards, in the filter bar and in facts.
 export const KIND_LABELS = {
-	"full-set": "Full component set",
-	unstyled: "Unstyled components",
-	animated: "Animated components",
-	"css-transitions": "CSS transitions",
+	"ready-made": "Ready-made UI",
+	unstyled: "Unstyled UI",
+	motion: "Motion & effects",
 } as const satisfies Record<LibraryKind, string>;
 
-// For the row of buttons in the filter bar and for headings.
-export const KIND_PLURALS = {
-	"full-set": "Full sets",
-	unstyled: "Unstyled",
-	animated: "Animated",
-	"css-transitions": "CSS transitions",
-} as const satisfies Record<LibraryKind, string>;
-
-// Inside a sentence: "More animated libraries".
+// Inside a sentence: "More unstyled UI libraries".
 export const KIND_GROUPS = {
-	"full-set": "full component sets",
-	unstyled: "unstyled libraries",
-	animated: "animated libraries",
-	"css-transitions": "CSS transition libraries",
+	"ready-made": "ready-made UI libraries",
+	unstyled: "unstyled UI libraries",
+	motion: "motion and effects libraries",
 } as const satisfies Record<LibraryKind, string>;
 
 export const DELIVERY_LABELS = {
@@ -39,10 +30,7 @@ export const PRIMITIVE_LABELS = {
 } as const satisfies Record<PrimitiveBase, string>;
 
 export function kindLabel({ kinds }: Pick<ComponentLibrary, "kinds">): string {
-	// Animate UI is the one library of two kinds.
-	return kinds.includes("unstyled") && kinds.includes("animated")
-		? "Animated, unstyled components"
-		: kinds.map((kind) => KIND_LABELS[kind]).join(", ");
+	return kinds.map((kind) => KIND_LABELS[kind]).join(", ");
 }
 
 function skillCountLabel(count: number): string {

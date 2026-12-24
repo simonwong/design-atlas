@@ -16,7 +16,7 @@ export const agentOptions = ["shadcn-cli", "mcp", "llms-txt", "skill"] as const;
 
 const ABSENT = undefined;
 
-// One facet in the URL: comma-separated values, e.g. `?type=unstyled,animated`.
+// One facet in the URL: comma-separated values, e.g. `?type=unstyled,motion`.
 // Unknown and repeated values are dropped, and a facet left empty disappears.
 // A value of the wrong type counts as absent, never as an error.
 // The order is kept, so "Remove last filter" undoes the latest click.

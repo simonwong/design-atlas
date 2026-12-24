@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 
 import { PageHeader } from "@/components/atlas";
 import {
@@ -6,6 +7,7 @@ import {
 	componentLibraries,
 	componentSearchSchema,
 	entryPath,
+	KIND_LABELS,
 	sectionSeo,
 } from "@/features/catalog";
 import { collectionPageJsonLd } from "@/lib/json-ld";
@@ -38,13 +40,30 @@ export const Route = createFileRoute("/components")({
 	component: ComponentsPage,
 });
 
+function TypeName({ children }: { children: ReactNode }) {
+	return (
+		<strong className="font-medium whitespace-nowrap text-foreground">
+			{children}
+		</strong>
+	);
+}
+
 function ComponentsPage() {
 	const search = Route.useSearch();
 	const navigate = Route.useNavigate();
 	return (
 		<>
 			<PageHeader
-				intro={`${componentLibraries.length} React libraries, with pictures from their own pages. Filter by type, how you get the code, license or price.`}
+				intro={
+					<>
+						{componentLibraries.length} React libraries, of three types.{" "}
+						<TypeName>{KIND_LABELS["ready-made"]}</TypeName> is styled, for
+						building a whole product.{" "}
+						<TypeName>{KIND_LABELS.unstyled}</TypeName> gives you the behavior,
+						and you write the CSS. <TypeName>{KIND_LABELS.motion}</TypeName>{" "}
+						adds animated parts to a UI you have.
+					</>
+				}
 				title="Component libraries"
 			/>
 			<CatalogBrowser

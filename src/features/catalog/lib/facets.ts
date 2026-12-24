@@ -6,7 +6,6 @@ import {
 	cardFacts,
 	DELIVERY_LABELS,
 	KIND_LABELS,
-	KIND_PLURALS,
 	PRIMITIVE_LABELS,
 } from "./labels";
 import { packSkillGroups } from "./pack-skills";
@@ -86,7 +85,7 @@ export const facetsByType: Record<EntryType, readonly [Facet, ...Facet[]]> = {
 		{
 			key: "type",
 			label: "Type",
-			options: Object.entries(KIND_PLURALS).map(([value, label]) => ({
+			options: Object.entries(KIND_LABELS).map(([value, label]) => ({
 				value,
 				label,
 			})),
@@ -114,11 +113,10 @@ export const facetsByType: Record<EntryType, readonly [Facet, ...Facet[]]> = {
 		},
 		{
 			key: "base",
-			label: "Primitive base",
+			label: "Built on",
 			options: baseOptions.map((value) => ({
 				value,
-				label:
-					value === "none" ? "No primitive library" : PRIMITIVE_LABELS[value],
+				label: value === "none" ? "No other library" : PRIMITIVE_LABELS[value],
 			})),
 			valuesOf: (entry) => {
 				if (entry.type !== "component") {

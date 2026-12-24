@@ -10,7 +10,7 @@ import {
 	entryPath,
 	getCaptures,
 	inspirationSources,
-	KIND_PLURALS,
+	KIND_LABELS,
 	librariesOfKind,
 	OutboundLink,
 	SourceRow,
@@ -138,7 +138,7 @@ function Libraries() {
 				heading="More component libraries"
 			/>
 			<ul className="mb-8 flex flex-wrap gap-2">
-				{Object.entries(KIND_PLURALS).map(([kind, label]) => (
+				{Object.entries(KIND_LABELS).map(([kind, label]) => (
 					<li key={kind}>
 						<Link
 							className="flex h-10 items-center gap-2 rounded-full bg-muted px-4 text-[15px] transition-colors hover:bg-well active:bg-well"

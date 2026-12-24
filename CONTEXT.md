@@ -45,12 +45,11 @@ _Avoid_: catalogue number
 **Type**:
 What a library gives you. A library can have more than one.
 
-- _Full component set_: styled components for a whole product interface.
-- _Unstyled components_: behavior and accessibility without a look. You write the CSS.
-- _Animated components_: components and effects whose point is motion.
-- _CSS transitions_: ready-made transitions in CSS, without components.
+- _Ready-made UI_: styled components for a whole product interface.
+- _Unstyled UI_: behavior and accessibility without a look. You write the CSS.
+- _Motion & effects_: animated components, effects and transitions to add to a UI you have.
 
-_Avoid_: headless, primitives, copy-paste library
+_Avoid_: full set, kit, headless, primitives, copy-paste library
 
 **How you get it**:
 _Copy the source_: the code is written into your project and is yours to edit. _Install a package_: the code stays in `node_modules` and is updated by version. How it is delivered says nothing about its type.

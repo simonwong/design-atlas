@@ -1,13 +1,8 @@
 // Closed value lists of the catalog. They live apart from `schemas.ts` so the
 // browser can use them without loading Zod.
 
-// What kind of library it is. One library can be of two kinds.
-export const libraryKinds = [
-	"full-set",
-	"unstyled",
-	"animated",
-	"css-transitions",
-] as const;
+// What a library gives you. One library can be of two kinds.
+export const libraryKinds = ["ready-made", "unstyled", "motion"] as const;
 // How the code gets into a project.
 export const deliveryModels = ["source", "package"] as const;
 export const primitiveBases = [

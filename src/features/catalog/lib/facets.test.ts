@@ -50,18 +50,18 @@ describe("search params", () => {
 
 describe(filterEntries, () => {
 	it("combines options of one facet with OR", () => {
-		const full = slugs({ type: "full-set" });
+		const full = slugs({ type: "ready-made" });
 		const unstyled = slugs({ type: "unstyled" });
 		expect(full.length).toBeGreaterThan(0);
 		expect(unstyled.length).toBeGreaterThan(0);
-		expect(new Set(slugs({ type: "full-set,unstyled" }))).toStrictEqual(
+		expect(new Set(slugs({ type: "ready-made,unstyled" }))).toStrictEqual(
 			new Set([...full, ...unstyled])
 		);
 	});
 
 	it("finds a library under each of its kinds", () => {
 		expect(slugs({ type: "unstyled" })).toContain("animate-ui");
-		expect(slugs({ type: "animated" })).toContain("animate-ui");
+		expect(slugs({ type: "motion" })).toContain("animate-ui");
 	});
 
 	it("finds a library by a base the atlas has no page for", () => {
