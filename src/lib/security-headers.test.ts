@@ -25,6 +25,15 @@ describe("security headers", () => {
 		);
 	});
 
+	it.each(["captures", "share"])("let browsers keep %s for a day", (folder) => {
+		expect(staticHeaders).toMatch(
+			new RegExp(
+				String.raw`^/${folder}/\*\n[ \t]+Cache-Control: public, max-age=86400, stale-while-revalidate=604800$`,
+				"mu"
+			)
+		);
+	});
+
 	it("let browsers keep hashed assets for a year", () => {
 		expect(staticHeaders).toMatch(
 			/^\/assets\/\*\n[ \t]+Cache-Control: public, max-age=31536000, immutable$/mu

@@ -8,7 +8,7 @@ The app deploys to **Cloudflare Workers** as the Worker `design-atlas`, served a
 | `vite.config.ts` | `cloudflare({ viteEnvironment: { name: "ssr" } })` runs SSR in workerd in dev and emits the Worker on build. |
 | `.cloudflare/output/` | Build output, uploaded by `cf deploy`. Git-ignored. |
 | `.cloudflare/types/index.d.ts` | Generated `Env` and runtime types (`pnpm cf-typegen`, also refreshed by dev/build). Committed so `pnpm typecheck` works in a fresh clone. |
-| `public/_headers` | Security headers for static files and long-term caching of `/assets/*`. Worker responses get theirs from `src/start.ts`. |
+| `public/_headers` | Security headers for static files and caching of `/assets/*`, `/captures/*` and `/share/*`. Worker responses get theirs from `src/start.ts`. |
 | `scripts/predeploy.ts` | Refuses to deploy with a wrong origin. |
 
 ## Environment

@@ -13,3 +13,5 @@
 # File names stay the same when a picture is taken again.
 /captures/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/share/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
