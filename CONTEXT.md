@@ -65,9 +65,9 @@ _Avoid_: goes well with, primitive
 A picture or short recording taken from a library's own public page in a real browser, once light and once dark, shown with its source and date.
 _Avoid_: specimen, preview, demo, mockup
 
-**Skill picture**:
-A drawing by the atlas that shows what a skill pack covers, made from the pack's own data. It is labelled as drawn by DesignAtlas.
-_Avoid_: screenshot, cover
+**Share image**:
+The Open Graph image that the site of a skill pack or an inspiration source publishes for links to it. When a site has none, the top of its home page takes its place, and the caption says so.
+_Avoid_: cover, thumbnail, skill picture
 
 ## Popularity
 

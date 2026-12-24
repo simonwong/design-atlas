@@ -31,6 +31,7 @@ src/
   lib/               site identity, SEO, env validation, Workers helpers
   integrations/      TanStack Query provider
 public/captures/     pictures of the libraries, light and dark, taken from their own sites
+public/share/        share images of the skill packs and inspiration sources
 scripts/             sync of pictures, skills and stars; check before a deploy
 docs/                architecture, design system, agent workflow
 ```

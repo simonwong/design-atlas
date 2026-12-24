@@ -9,7 +9,6 @@ import {
 	KIND_GROUPS,
 	librariesOfKind,
 	RelatedEntries,
-	SourceRow,
 } from "@/features/catalog";
 import type { CatalogEntry, ComponentLibrary } from "@/features/catalog";
 
@@ -91,10 +90,10 @@ function Related({ entry }: { entry: CatalogEntry }) {
 					}
 					heading="More inspiration"
 				>
-					<ul className="divide-y border-y">
+					<ul className={gridClass}>
 						{others(inspirationSources, entry).map((source) => (
-							<li key={source.id}>
-								<SourceRow entry={source} />
+							<li className="min-w-0" key={source.id}>
+								<EntryCard entry={source} />
 							</li>
 						))}
 					</ul>

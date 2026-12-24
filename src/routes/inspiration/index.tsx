@@ -7,10 +7,11 @@ import {
 	inspirationSearchSchema,
 	entryPath,
 	sectionSeo,
-	SourceRow,
 } from "@/features/catalog";
 import { collectionPageJsonLd } from "@/lib/json-ld";
 import { seo } from "@/lib/seo";
+
+import { EntryCard } from "../-components/entry-card";
 
 const PATH = "/inspiration";
 const DESCRIPTION = `${inspirationSources.length} sites to look through before you design: app screens, award-winning websites, calls to action and interface sounds, with what is free in each.`;
@@ -50,9 +51,14 @@ function InspirationPage() {
 				onSearchChange={async (next) => {
 					await navigate({ search: next, replace: true, resetScroll: false });
 				}}
-				renderCard={(entry) =>
-					entry.type === "inspiration" ? <SourceRow entry={entry} /> : null
-				}
+				renderCard={(entry, index) => (
+					<EntryCard
+						entry={entry}
+						headingLevel="h3"
+						// The first row is on screen without scrolling.
+						priority={index < 3}
+					/>
+				)}
 				search={search}
 				type="inspiration"
 			/>

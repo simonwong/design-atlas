@@ -211,5 +211,19 @@ export const captureSchema = z.object({
 });
 export const capturesSchema = z.record(slugSchema, z.array(captureSchema));
 
+// data/share-images.json, written by scripts/captures/share.ts: the picture that
+// a skill pack or an inspiration source chose for itself, by slug. The files are
+// in public/share/.
+export const shareImageSchema = z.object({
+	// The page that names it as its Open Graph image.
+	sourceUrl: z.url(),
+	// False for a page without one: then it is the top of that page.
+	published: z.boolean(),
+	savedOn: z.iso.date(),
+});
+export const shareImagesSchema = z.record(slugSchema, shareImageSchema);
+
+export type ShareImage = z.infer<typeof shareImageSchema>;
+export type ShareImages = z.infer<typeof shareImagesSchema>;
 export type Capture = z.infer<typeof captureSchema>;
 export type Captures = z.infer<typeof capturesSchema>;

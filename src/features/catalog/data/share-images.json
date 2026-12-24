@@ -1,0 +1,47 @@
+{
+	"ui-ux-pro-max": {
+		"sourceUrl": "https://www.uupm.cc",
+		"published": true,
+		"savedOn": "2026-12-23"
+	},
+	"emilkowalski-skills": {
+		"sourceUrl": "https://aiforui.dev/skills",
+		"published": true,
+		"savedOn": "2026-12-23"
+	},
+	"taste-skill": {
+		"sourceUrl": "https://www.tasteskill.dev",
+		"published": true,
+		"savedOn": "2026-12-23"
+	},
+	"diagram-design": {
+		"sourceUrl": "https://diagramdesign.dev",
+		"published": true,
+		"savedOn": "2026-12-23"
+	},
+	"mobbin": {
+		"sourceUrl": "https://mobbin.com/",
+		"published": true,
+		"savedOn": "2026-12-23"
+	},
+	"awwwards": {
+		"sourceUrl": "https://www.awwwards.com/",
+		"published": true,
+		"savedOn": "2026-12-23"
+	},
+	"inspora": {
+		"sourceUrl": "https://www.inspora.design/",
+		"published": true,
+		"savedOn": "2026-12-23"
+	},
+	"cta-gallery": {
+		"sourceUrl": "https://www.cta.gallery/",
+		"published": true,
+		"savedOn": "2026-12-23"
+	},
+	"cue-sounds": {
+		"sourceUrl": "https://sounds.cuedesign.space/",
+		"published": true,
+		"savedOn": "2026-12-23"
+	}
+}

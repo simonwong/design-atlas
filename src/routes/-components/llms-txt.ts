@@ -63,7 +63,7 @@ export function llmsTxt(): string {
 		"",
 		`> ${site.description}`,
 		"",
-		"Every entry has a license read from its source, what it is good and not good for, and the day it was last checked. Library pictures are captures of the public pages of each project.",
+		"Every entry has a license read from its source, what it is good and not good for, and the day it was last checked. Library pictures are captures of the public pages of each project; skill packs and inspiration sources show the share image of their own site.",
 		...sections.flatMap(([heading, lines]) => [
 			"",
 			`## ${heading}`,

@@ -13,22 +13,39 @@ import {
 import { formatDay } from "@/lib/format-day";
 import { cn } from "@/lib/utils";
 
-import { getCaptures, getRepoSnapshot } from "../lib/entries";
+import { getCaptures, getRepoSnapshot, getShareImage } from "../lib/entries";
 import { decidingFacts, moreFacts } from "../lib/labels";
 import { packSkillCount } from "../lib/pack-skills";
 import type { Capture, CatalogEntry } from "../schemas";
-import { CapturePicture, EntryPicture, PictureFrame } from "./capture-picture";
 import { ClipPlayer } from "./clip";
+import { CapturePicture, PictureFrame, SharePicture } from "./entry-picture";
 import { FactList } from "./fact-list";
 import { OutboundLink } from "./outbound-link";
 import { PackSkillList } from "./pack-skill-list";
-import { SKILL_PICTURE_CAPTIONS } from "./skill-picture";
 
 function hostname(url: string): string {
 	return new URL(url).hostname.replace(/^www\./u, "");
 }
 
 const captionClass = "mt-2.5 text-sm leading-5 text-muted-foreground";
+
+// Where a picture comes from and its day, for the end of a caption.
+function Credit({ day, url }: { day: string; url: string }) {
+	return (
+		<>
+			<OutboundLink
+				className="underline decoration-foreground/25 underline-offset-3 transition-colors hover:text-accent-ink active:text-accent-ink"
+				href={url}
+			>
+				{hostname(url)}
+			</OutboundLink>{" "}
+			on{" "}
+			<time className="whitespace-nowrap" dateTime={day}>
+				{formatDay(day)}
+			</time>
+		</>
+	);
+}
 
 function CaptureFigure({
 	capture,
@@ -58,16 +75,7 @@ function CaptureFigure({
 			<figcaption className={captionClass}>
 				<span className="font-medium text-foreground">{capture.title}.</span>{" "}
 				Captured from{" "}
-				<OutboundLink
-					className="underline decoration-foreground/25 underline-offset-3 transition-colors hover:text-accent-ink active:text-accent-ink"
-					href={capture.sourceUrl}
-				>
-					{hostname(capture.sourceUrl)}
-				</OutboundLink>{" "}
-				on{" "}
-				<time className="whitespace-nowrap" dateTime={capture.capturedOn}>
-					{formatDay(capture.capturedOn)}
-				</time>
+				<Credit day={capture.capturedOn} url={capture.sourceUrl} />
 			</figcaption>
 		</figure>
 	);
@@ -82,22 +90,18 @@ function LeadPicture({ entry }: { entry: CatalogEntry }) {
 			<CaptureFigure capture={capture} entry={entry} priority sizes={sizes} />
 		);
 	}
-	if (entry.type !== "skill") {
-		return null;
-	}
-	const caption = SKILL_PICTURE_CAPTIONS[entry.slug];
-	return (
+	const share = getShareImage(entry.slug);
+	return share ? (
 		<figure>
-			<PictureFrame>
-				<EntryPicture entry={entry} priority sizes={sizes} />
+			<PictureFrame wide>
+				<SharePicture entry={entry} priority sizes={sizes} />
 			</PictureFrame>
-			{caption ? (
-				<figcaption className={captionClass}>
-					{caption} Drawn by DesignAtlas.
-				</figcaption>
-			) : null}
+			<figcaption className={captionClass}>
+				{share.published ? "Share image saved from " : "Captured from "}
+				<Credit day={share.savedOn} url={share.sourceUrl} />
+			</figcaption>
 		</figure>
-	);
+	) : null;
 }
 
 function allSkills(count: number): string {
@@ -264,31 +268,9 @@ function Fit({ entry }: { entry: CatalogEntry }) {
 	);
 }
 
-// Inspiration sources have no picture, so the text takes its place.
-function TextDetail({ entry }: { entry: CatalogEntry }) {
-	return (
-		<article className="grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1fr)_23rem] xl:grid-cols-3">
-			<header className="xl:col-span-2">
-				<EntryTitle entry={entry} />
-				<div className="mt-3">
-					<UpstreamLinks entry={entry} />
-				</div>
-			</header>
-			<div className="space-y-6 lg:row-span-2">
-				<Fit entry={entry} />
-				<FactList facts={[...decidingFacts(entry), ...moreFacts(entry)]} />
-				<Checked entry={entry} />
-			</div>
-			<div className="xl:col-span-2">
-				<About entry={entry} />
-			</div>
-		</article>
-	);
-}
-
-// Libraries and skill packs. The first screen answers what it is, what it looks
+// The first screen answers what it is, what it looks
 // like, how to get it and whether it fits; everything below is detail.
-function PictureDetail({ entry, starsNode }: EntryDetailProps) {
+function Detail({ entry, starsNode }: EntryDetailProps) {
 	const otherCaptures = getCaptures(entry.slug).slice(1);
 	return (
 		<article className="space-y-14 md:space-y-20">
@@ -348,11 +330,7 @@ function PictureDetail({ entry, starsNode }: EntryDetailProps) {
 export function EntryDetail({ entry, related, starsNode }: EntryDetailProps) {
 	return (
 		<div className="page-shell space-y-18 pt-8 pb-20 md:space-y-24 md:pt-11 md:pb-28">
-			{entry.type === "inspiration" ? (
-				<TextDetail entry={entry} />
-			) : (
-				<PictureDetail entry={entry} starsNode={starsNode} />
-			)}
+			<Detail entry={entry} starsNode={starsNode} />
 			{related}
 		</div>
 	);

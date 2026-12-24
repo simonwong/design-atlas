@@ -6,6 +6,7 @@ import {
 	designSkillSchema,
 	githubSnapshotSchema,
 	inspirationSourceSchema,
+	shareImagesSchema,
 	skillCopySchema,
 	skillFilesSchema,
 } from "../schemas";
@@ -15,6 +16,7 @@ import type {
 	DesignSkill,
 	GithubSnapshot,
 	InspirationSource,
+	ShareImages,
 	SkillCopy,
 	SkillFiles,
 } from "../schemas";
@@ -22,6 +24,7 @@ import capturesJson from "./captures.json";
 import { componentInputs } from "./components";
 import githubSnapshotJson from "./github-snapshot.json";
 import { inspirationInputs } from "./inspiration";
+import shareImagesJson from "./share-images.json";
 import skillCopyJson from "./skill-copy.json";
 import skillFilesJson from "./skill-files.json";
 import { skillInputs } from "./skills";
@@ -34,6 +37,9 @@ export const githubSnapshot: GithubSnapshot = import.meta.env.SSR
 export const captures: Captures = import.meta.env.SSR
 	? capturesSchema.parse(capturesJson)
 	: capturesJson;
+export const shareImages: ShareImages = import.meta.env.SSR
+	? shareImagesSchema.parse(shareImagesJson)
+	: shareImagesJson;
 export const skillFiles: SkillFiles = import.meta.env.SSR
 	? skillFilesSchema.parse(skillFilesJson)
 	: skillFilesJson;

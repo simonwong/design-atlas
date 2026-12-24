@@ -7,6 +7,7 @@ import {
 	designSkills,
 	githubSnapshot,
 	inspirationSources,
+	shareImages,
 } from "../data";
 import type {
 	Capture,
@@ -15,6 +16,7 @@ import type {
 	DesignSkill,
 	EntryType,
 	InspirationSource,
+	ShareImage,
 } from "../schemas";
 
 export const catalogEntries: readonly CatalogEntry[] = [
@@ -91,6 +93,11 @@ export function librariesOfKind(kind: LibraryKind): ComponentLibrary[] {
 // Pictures of a library, the one for its card first. Empty for other entries.
 export function getCaptures(slug: string): readonly Capture[] {
 	return captures[slug] ?? [];
+}
+
+// The share image of a skill pack or an inspiration source.
+export function getShareImage(slug: string): ShareImage | undefined {
+	return shareImages[slug];
 }
 
 export interface RepoSnapshot {

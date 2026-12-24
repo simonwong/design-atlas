@@ -10,7 +10,6 @@ import {
 	entryPath,
 	inspirationSources,
 	OutboundLink,
-	SourceRow,
 } from "@/features/catalog";
 import { GuidelineCard, guidelines } from "@/features/guidelines";
 import { SearchField } from "@/features/search";
@@ -47,8 +46,8 @@ const gridClass =
 	"grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 md:gap-y-12 xl:grid-cols-3";
 
 // A heading and four sections, one for each item of the main navigation and in
-// its order. All four look the same: name, one line, the entries, and a link to
-// the full list.
+// its order. All four look the same: name, one line, cards of one size, and a
+// link to the full list.
 function HomePage() {
 	return (
 		<div className="page-shell pt-7 pb-20 md:pt-12 md:pb-28">
@@ -120,10 +119,10 @@ function HomePage() {
 					heading="Inspiration"
 					intro="Sites to look through before you design."
 				>
-					<ul className="divide-y border-y">
+					<ul className={cn(gridClass, "max-sm:[&>li:nth-child(n+4)]:hidden")}>
 						{inspirationSources.map((entry) => (
-							<li key={entry.id}>
-								<SourceRow entry={entry} />
+							<li className="min-w-0" key={entry.id}>
+								<EntryCard entry={entry} />
 							</li>
 						))}
 					</ul>

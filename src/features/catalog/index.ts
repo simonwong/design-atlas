@@ -3,13 +3,11 @@
 // UI. Star counts are passed in by routes as nodes.
 
 export type { DeliveryModel, LibraryKind } from "./constants";
-export { CaptureThumbnail } from "./components/capture-picture";
 export { CatalogBrowser } from "./components/catalog-browser";
 export { EntryDetail, RelatedEntries } from "./components/entry-detail";
+export { EntryThumbnail } from "./components/entry-picture";
 export { OutboundLink } from "./components/outbound-link";
 export { ResourceCard } from "./components/resource-card";
-export { SkillPicture } from "./components/skill-picture";
-export { SourceRow } from "./components/source-row";
 export { componentLibraries, designSkills, inspirationSources } from "./data";
 export {
 	catalogEntries,

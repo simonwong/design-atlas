@@ -1,10 +1,9 @@
 import {
 	cardFacts,
-	CaptureThumbnail,
 	catalogEntries,
 	entryPath,
+	EntryThumbnail,
 	packSkillGroups,
-	SkillPicture,
 } from "@/features/catalog";
 import type { CatalogEntry } from "@/features/catalog";
 import { getGuideline, guidelines } from "@/features/guidelines";
@@ -16,29 +15,6 @@ const GROUPS = {
 	skill: "Skills",
 	inspiration: "Inspiration",
 } as const satisfies Record<CatalogEntry["type"], SearchableItem["group"]>;
-
-// Inspiration sources have no picture, so their initial stands in.
-function Initial({ children }: { children: string }) {
-	return (
-		<span className="text-base font-semibold text-ink-2">
-			{children.slice(0, 1)}
-		</span>
-	);
-}
-
-function entryPicture(entry: CatalogEntry) {
-	switch (entry.type) {
-		case "component": {
-			return <CaptureThumbnail slug={entry.slug} />;
-		}
-		case "skill": {
-			return <SkillPicture entry={entry} />;
-		}
-		default: {
-			return <Initial>{entry.name}</Initial>;
-		}
-	}
-}
 
 function GuidelineColors({ slug }: { slug: string }) {
 	const colors = getGuideline(slug)?.tokens.colors;
@@ -64,7 +40,7 @@ function entryItem(entry: CatalogEntry): SearchableItem {
 		group: GROUPS[entry.type],
 		title: entry.name,
 		description: entry.tagline,
-		picture: entryPicture(entry),
+		picture: <EntryThumbnail entry={entry} />,
 		installCommand:
 			"installCommand" in entry ? entry.installCommand : undefined,
 		keywords: [

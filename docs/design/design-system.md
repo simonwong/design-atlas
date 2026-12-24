@@ -42,7 +42,6 @@ Inter (400–700) and Geist Mono come from [`src/fonts.css`](../../src/fonts.css
 | Page title | `text-[clamp(38px,3.6vw,54px)] leading-[1.04] font-semibold tracking-[-0.04em] text-balance` |
 | Section heading | `sectionHeadingClass`: `text-[clamp(26px,2.3vw,32px)]`, `tracking-[-0.03em]` |
 | List or panel title | `listHeadingClass`: 20px, `tracking-[-0.02em]` |
-| Line of type (guideline, inspiration site) | `text-[clamp(24px,2.4vw,36px)]`, `tracking-[-0.032em]` |
 | Card title | 17px, `font-semibold tracking-[-0.012em]` |
 | Body | 15–17px |
 | Commands and code | Geist Mono, 13px |
@@ -69,9 +68,8 @@ Inter (400–700) and Geist Mono come from [`src/fonts.css`](../../src/fonts.css
 ## Pictures
 
 - **Libraries** show a real capture of their own public page, one light and one dark (`<name>-dark`), and the page shows the one of its theme. A site that ignores the system is switched with `switchTo` in `scripts/captures/plan.ts`. Captures are credited with source and date in the caption. Never redraw one, never use AI images, never go past a login or paywall. A capture leaves the site when its owner asks.
-- **Skill packs** show a picture that we draw in code from the pack's own data (`src/features/catalog/components/skill-picture/`): its palettes, its diagram types, its easing curves. The caption says that it is drawn by DesignAtlas.
-- **Inspiration sites** get no picture, because they show other people's work.
-- Every picture sits in `pictureFrameClass`: 4:3, 6px corners, a hairline drawn on top so that white captures keep an edge.
+- **Skill packs and inspiration sites** show the share image (`og:image`) that their own site publishes, the same in both themes. `pnpm sync:share [slug]` saves it. A site without one is shown by the top of its home page, and the caption says "Captured from" instead of "Share image saved from".
+- Every picture sits in `pictureFrameClass`: 6px corners and a hairline drawn on top so that white pictures keep an edge. Captures are 4:3, share images 1200 × 630.
 - `pnpm sync:captures [slug]` takes the pictures again and records URL, date and viewport. A failed capture keeps the old file and is reported.
 - A recording plays over its picture: on hover or focus with a mouse, once in view on a touch screen, and never by itself under reduced motion.
 

@@ -2,7 +2,7 @@ import type { InspirationSourceInput } from "../schemas";
 
 // Galleries and sound libraries, I-001 to I-006. IDs and slugs are
 // permanent: I-003 was removed and is not used again.
-// They show other people's work, so these entries carry no picture.
+// Their pictures are the share images they publish (`pnpm sync:share`).
 export const inspirationInputs: readonly InspirationSourceInput[] = [
 	{
 		type: "inspiration",

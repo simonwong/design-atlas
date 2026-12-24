@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { entryPath } from "../lib/entries";
 import { cardFacts } from "../lib/labels";
 import type { CatalogEntry } from "../schemas";
-import { EntryPicture, PictureFrame } from "./capture-picture";
+import { CardPicture } from "./entry-picture";
 
 // Three columns on a wide screen, two on a tablet, one on a phone.
 const GRID_SIZES = "(min-width: 80rem) 30vw, (min-width: 40rem) 46vw, 92vw";
@@ -34,9 +34,7 @@ export function ResourceCard({
 				className="group block rounded-md focus-visible:outline-offset-4"
 				to={entryPath(entry)}
 			>
-				<PictureFrame className="after:transition-[box-shadow] group-hover:after:inset-ring-accent-ink group-active:after:inset-ring-accent-ink">
-					<EntryPicture entry={entry} priority={priority} sizes={sizes} />
-				</PictureFrame>
+				<CardPicture entry={entry} priority={priority} sizes={sizes} />
 				<div className="mt-3.5">
 					<div className="flex items-baseline justify-between gap-3">
 						<Heading className="min-w-0 text-[17px] leading-6 font-semibold tracking-[-0.012em] break-words transition-colors group-hover:text-accent-ink group-active:text-accent-ink">

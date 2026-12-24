@@ -36,12 +36,12 @@ const SORTABLE = {
 	inspiration: false,
 } as const satisfies Record<EntryType, boolean>;
 
+const GRID = "grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 md:gap-y-14";
 const LAYOUTS = {
-	component:
-		"grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 md:gap-y-14 xl:grid-cols-3",
+	component: `${GRID} xl:grid-cols-3`,
 	// Four skill packs make a 2 × 2 grid, without a lone card.
-	skill: "grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 md:gap-y-14",
-	inspiration: "divide-y border-y",
+	skill: GRID,
+	inspiration: `${GRID} xl:grid-cols-3`,
 } as const satisfies Record<EntryType, string>;
 
 interface CatalogBrowserProps {

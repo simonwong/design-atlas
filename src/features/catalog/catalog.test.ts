@@ -3,12 +3,13 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { SKILL_PICTURE_CAPTIONS } from "./components/skill-picture";
 import {
 	captures,
 	componentLibraries,
 	designSkills,
 	githubSnapshot,
+	inspirationSources,
+	shareImages,
 	skillCopy,
 	skillFiles,
 } from "./data";
@@ -237,24 +238,32 @@ describe("pictures", () => {
 		list.map((capture) => ({ ...capture, slug }))
 	);
 
-	it("gives every library a picture and shows no other entry", () => {
+	it("gives every library a capture and every other entry a share image", () => {
 		expect(new Set(Object.keys(captures))).toStrictEqual(
 			new Set(componentLibraries.map(({ slug }) => slug))
 		);
 		expect(
 			Object.values(captures).every(({ length }) => length > 0)
 		).toBeTruthy();
+		expect(new Set(Object.keys(shareImages))).toStrictEqual(
+			new Set([...designSkills, ...inspirationSources].map(({ slug }) => slug))
+		);
 	});
 
 	it("has every file it lists", () => {
 		const files = all.flatMap(({ clip, name, slug }) =>
 			[name, `${name}-dark`].flatMap((file) => [
-				...[160, 720, 1440].map((width) => `${slug}/${file}-${width}.webp`),
-				...(clip ? [`${slug}/${file}.mp4`] : []),
+				...[160, 720, 1440].map(
+					(width) => `captures/${slug}/${file}-${width}.webp`
+				),
+				...(clip ? [`captures/${slug}/${file}.mp4`] : []),
 			])
 		);
-		const missing = files.filter(
-			(file) => !existsSync(path.join(process.cwd(), "public/captures", file))
+		const shared = Object.keys(shareImages).flatMap((slug) =>
+			[160, 640, 1200].map((width) => `share/${slug}-${width}.webp`)
+		);
+		const missing = [...files, ...shared].filter(
+			(file) => !existsSync(path.join(process.cwd(), "public", file))
 		);
 		expect(missing).toStrictEqual([]);
 	});
@@ -273,14 +282,13 @@ describe("skill packs", () => {
 	});
 
 	it.each(designSkills.map((entry) => [entry.name, entry] as const))(
-		"%s lists each skill once and has a picture",
+		"%s lists each skill once",
 		(_name, entry) => {
 			const names = packSkillGroups(entry).flatMap(({ skills }) =>
 				skills.map(({ name }) => name)
 			);
 			expect(names).toHaveLength(packSkillCount(entry));
 			expect(new Set(names).size).toBe(names.length);
-			expect(Object.keys(SKILL_PICTURE_CAPTIONS)).toContain(entry.slug);
 		}
 	);
 });

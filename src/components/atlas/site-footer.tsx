@@ -47,9 +47,9 @@ export function SiteFooter({ issuesUrl, submissionUrl }: SiteFooterProps) {
 				</nav>
 				<div className="space-y-2 text-sm leading-relaxed text-muted-foreground md:col-span-4">
 					<p>
-						Library pictures are captured from each project’s own public pages,
-						with the source and the date under each one. If one of them is yours
-						and you want it removed,{" "}
+						Library pictures are captured from each project’s own public pages.
+						Skill packs and inspiration sites show the share image they publish.
+						If a picture is yours and you want it removed,{" "}
 						<a
 							className={bodyLinkClass}
 							href={issuesUrl}
