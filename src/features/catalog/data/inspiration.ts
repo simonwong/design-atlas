@@ -1,6 +1,7 @@
 import type { InspirationSourceInput } from "../schemas";
 
-// Galleries and sound libraries, I-001 to I-006. IDs and slugs are permanent.
+// Galleries and sound libraries, I-001 to I-006. IDs and slugs are
+// permanent: I-003 was removed and is not used again.
 // They show other people's work, so these entries carry no picture.
 export const inspirationInputs: readonly InspirationSourceInput[] = [
 	{
@@ -74,40 +75,6 @@ export const inspirationInputs: readonly InspirationSourceInput[] = [
 		seoTitle: "Awwwards: Jury-Scored Websites | DesignAtlas",
 		seoDescription:
 			"What Awwwards offers: a daily award with a jury-scored archive of websites, themed collections and a studio directory, and when to use it over Mobbin.",
-	},
-	{
-		type: "inspiration",
-		id: "I-003",
-		slug: "recordmee",
-		name: "Recordmee",
-		tagline:
-			"Daily videos of interface motion, each with a prompt to rebuild it.",
-		summary:
-			"Recordmee posts recorded interface animations every day. Each video comes with a written prompt that you can give to a coding agent to rebuild the effect. The feed is free, and a $49 bundle of agent skills is optional.",
-		verdict:
-			"A video shows timing that a screenshot cannot, and the prompt saves you from describing it yourself. Browse the free feed for a while before you pay for the bundle.",
-		bestFor: [
-			"Seeing the real timing of an interaction",
-			"Turning a reference into an agent prompt",
-		],
-		notIdealFor: [
-			"Complete product flows over many screens",
-			"Ready-made components to install",
-		],
-		homepageUrl: "https://recordmee.com/",
-		formats: ["motion"],
-		scopeLabel: "Daily videos, each with a prompt",
-		aiReadiness: { shadcnCli: false, mcp: null, llmsTxt: null },
-		pricing: {
-			model: "freemium",
-			label: "Free feed; optional $49 skill bundle",
-		},
-		tags: ["video", "prompts", "animation"],
-		sourceUrl: "https://recordmee.com/",
-		checkedAt: "2026-12-22",
-		seoTitle: "Recordmee: Interface Motion Videos | DesignAtlas",
-		seoDescription:
-			"What Recordmee offers: a free daily feed of recorded interface animations, each with a prompt for a coding agent, and what the optional $49 bundle adds.",
 	},
 	{
 		type: "inspiration",

@@ -50,7 +50,7 @@ function textOf(entry: CatalogEntry): string {
 const byName = catalogEntries.map((entry) => [entry.name, entry] as const);
 
 describe("catalog data", () => {
-	it("holds 16 libraries, 4 skills and 6 inspiration sources with permanent IDs", () => {
+	it("holds 16 libraries, 4 skills and 5 inspiration sources with permanent IDs", () => {
 		const ids = catalogEntries.map(({ id, slug }) => `${id} ${slug}`);
 		expect(new Set(ids)).toStrictEqual(
 			new Set([
@@ -76,7 +76,6 @@ describe("catalog data", () => {
 				"S-004 diagram-design",
 				"I-001 mobbin",
 				"I-002 awwwards",
-				"I-003 recordmee",
 				"I-004 inspora",
 				"I-005 cta-gallery",
 				"I-006 cue-sounds",
@@ -214,9 +213,9 @@ describe("facts and helpers", () => {
 		expect(starredRepos.every(({ stars }) => stars > 0)).toBeTruthy();
 	});
 
-	it("lists 3 indexes and 26 entry pages for the sitemap", () => {
+	it("lists 3 indexes and 25 entry pages for the sitemap", () => {
 		const entries = getCatalogSitemapEntries();
-		expect(entries).toHaveLength(29);
+		expect(entries).toHaveLength(28);
 		expect(
 			entries.every(({ lastmod }) => /^2026-\d{2}-\d{2}$/u.test(lastmod ?? ""))
 		).toBeTruthy();

@@ -94,8 +94,8 @@ describe(filterEntries, () => {
 		const total = (["component", "skill", "inspiration"] as const).map(
 			(type) => filterEntries(type, {}).length
 		);
-		expect(total).toStrictEqual([16, 4, 6]);
-		expect(catalogEntries).toHaveLength(26);
+		expect(total).toStrictEqual([16, 4, 5]);
+		expect(catalogEntries).toHaveLength(25);
 	});
 });
 

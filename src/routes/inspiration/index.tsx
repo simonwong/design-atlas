@@ -13,7 +13,7 @@ import { collectionPageJsonLd } from "@/lib/json-ld";
 import { seo } from "@/lib/seo";
 
 const PATH = "/inspiration";
-const DESCRIPTION = `${inspirationSources.length} sites to look through before you design: app screens, award-winning websites, motion, calls to action and interface sounds, with what is free in each.`;
+const DESCRIPTION = `${inspirationSources.length} sites to look through before you design: app screens, award-winning websites, calls to action and interface sounds, with what is free in each.`;
 
 export const Route = createFileRoute("/inspiration/")({
 	validateSearch: inspirationSearchSchema,
