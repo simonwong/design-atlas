@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 import { BrandLink } from "./brand-mark";
 import { NavLinks } from "./nav-links";
+import { ThemeToggle } from "./theme-toggle";
 
 interface SiteHeaderProps {
 	// Opens the search palette. The palette and its ⌘K shortcut belong to the
@@ -97,7 +98,7 @@ function MobileMenuButton() {
 
 export function SiteHeader(props: SiteHeaderProps) {
 	return (
-		<header className="sticky top-0 z-40 bg-background/85 pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgb(0_0_0/0.04)] backdrop-blur-md">
+		<header className="sticky top-0 z-40 bg-background/85 pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgb(0_0_0/0.04)] backdrop-blur-md dark:shadow-[0_1px_0_rgb(255_255_255/0.07)]">
 			<div className="page-shell flex h-15 items-center gap-5 lg:gap-10">
 				<BrandLink />
 				<nav aria-label="Main" className="hidden md:block">
@@ -108,6 +109,7 @@ export function SiteHeader(props: SiteHeaderProps) {
 				</nav>
 				<div className="ml-auto flex items-center gap-1">
 					<SearchTrigger {...props} />
+					<ThemeToggle />
 					<MobileMenuButton />
 				</div>
 			</div>

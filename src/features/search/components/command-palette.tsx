@@ -244,7 +244,7 @@ export function CommandPalette({
 	return (
 		<Dialog.Root onOpenChange={onOpenChange} open={open}>
 			<Dialog.Portal>
-				<Dialog.Backdrop className="fixed inset-0 z-50 bg-foreground/35" />
+				<Dialog.Backdrop className="fixed inset-0 z-50 bg-black/35 dark:bg-black/60" />
 				<Dialog.Popup
 					className="fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto flex max-h-[min(560px,calc(100dvh-1.5rem))] max-w-[680px] flex-col overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-overlay outline-none sm:inset-x-4 sm:top-[max(1rem,12svh)] sm:max-h-[min(560px,72dvh)]"
 					// Back to where the visitor was, or on to the page they opened.

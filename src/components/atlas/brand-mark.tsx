@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 
 // Dark charcoal superellipse badge holding the enclosed rounded D·A monogram
 // and focal dot. The same geometry and colors live in public/favicon.svg and
-// docs/design/og-image.html; see docs/design/design-system.md.
+// docs/design/og-image.html; see docs/design/design-system.md. The badge is
+// lighter on a dark page, as in the favicon.
 const BADGE_PATH =
 	"M16 .5C28.6 .5 31.5 3.4 31.5 16S28.6 31.5 16 31.5 .5 28.6 .5 16 3.4 .5 16 .5z";
 const LETTER_PATH =
@@ -33,8 +34,14 @@ export function BrandMark({ className }: { className?: string }) {
 					y1="0"
 					y2="22"
 				>
-					<stop offset="0" stopColor="#2A2A30" />
-					<stop offset="1" stopColor="#141416" />
+					<stop
+						className="[stop-color:#2A2A30] dark:[stop-color:#3A3A42]"
+						offset="0"
+					/>
+					<stop
+						className="[stop-color:#141416] dark:[stop-color:#1D1D21]"
+						offset="1"
+					/>
 				</linearGradient>
 				<linearGradient
 					gradientUnits="userSpaceOnUse"

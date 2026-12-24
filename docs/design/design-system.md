@@ -2,29 +2,33 @@
 
 The rules behind [`src/styles.css`](../../src/styles.css). Keep the two in sync. The site is a picture wall: real captures of each library carry the color, and the interface around them stays white, black and gray.
 
-`src/styles.test.ts` checks the contrast of every color pair in use.
+`src/styles.test.ts` checks the contrast of every color pair in use, in both themes.
 
 ## Color
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `background` | `#FFFFFF` | Page. Same value as `site.themeColor`, `public/manifest.json` and `og-image.html` |
-| `card`, `popover` | `#FFFFFF` | Fields, panels, overlays |
-| `muted`, `accent` | `#F5F5F4` | Behind pictures and commands, search field, hover fill |
-| `well` | `#EBEBEA` | Pressed fill, disabled button |
-| `foreground`, `primary` | `#111111` | Text, the primary button, the active filter pill |
-| `ink-2` | `#525250` | Secondary body text |
-| `muted-foreground` | `#666663` | Metadata. On `well` use `ink-2` |
-| `border` | `#ECECEA` | Hairlines between rows, around popovers and code |
-| `input` | `#858580` | Edges of fields and outline buttons (3:1) |
-| `accent-ink`, `ring` | `#2338E0` | Links, selected state, focus |
-| `accent-tint` | `#ECEEFF` | Selected fill behind `accent-ink` |
-| `destructive` | `#B3261E` | Errors and destructive actions |
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `background` | `#FFFFFF` | `#111111` | Page. Same values as `site.themeColors`; the light one is also in `public/manifest.json` and `og-image.html` |
+| `card` | `#FFFFFF` | `#191919` | Fields, panels |
+| `popover` | `#FFFFFF` | `#1E1E1D` | Overlays |
+| `muted` | `#F5F5F4` | `#1E1E1D` | Behind pictures and commands, search field |
+| `accent` | `#F5F5F4` | `#292928` | Hover fill |
+| `well` | `#EBEBEA` | `#2B2B2A` | Pressed fill, disabled button |
+| `foreground`, `primary` | `#111111` | `#EDEDEB` | Text, the primary button, the active filter pill |
+| `ink-2` | `#525250` | `#B9B9B5` | Secondary body text |
+| `muted-foreground` | `#666663` | `#9D9D98` | Metadata. On `well` use `ink-2` |
+| `border` | `#ECECEA` | `#2B2B2A` | Hairlines between rows, around popovers and code |
+| `input` | `#858580` | `#777773` | Edges of fields and outline buttons (3:1) |
+| `accent-ink`, `ring` | `#2338E0` | `#9EABFF` | Links, selected state, focus |
+| `accent-tint` | `#ECEEFF` | `#23284D` | Selected fill behind `accent-ink` |
+| `destructive` | `#B3261E` | `#FF9A8F` | Errors and destructive actions |
 
-- Cobalt means "you can act on this" or "you are here". It is never decoration.
+- Blue means "you can act on this" or "you are here". It is never decoration.
 - `accent` is shadcn's name for a hover fill. The brand color is `accent-ink`.
-- The site has one light scheme. `color-scheme: only light` keeps browsers from inventing a dark one.
-- Links: inside a sentence use `bodyLinkClass` (cobalt, underlined); on their own line use `sectionLinkClass` (cobalt, underlined on hover).
+- The site follows the system until a visitor uses the button in the header. The choice is kept in `localStorage`, and picking the system's own theme removes it. The script in `src/lib/theme.ts` sets `.dark` on `<html>` before the first paint.
+- Write colors as tokens, so both themes follow. Use `dark:` only for what has no token, such as a scrim. Text on `accent-ink` is `text-background`, never white.
+- Nothing on the server knows the theme. Render both versions and let CSS show one, as `ThemeToggle` does.
+- Links: inside a sentence use `bodyLinkClass` (blue, underlined); on their own line use `sectionLinkClass` (blue, underlined on hover).
 
 ## Typography
 

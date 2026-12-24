@@ -20,8 +20,8 @@ export const site = {
 	locale: "en_US",
 	// 1200×630 social preview in public/; source in docs/design/og-image.html.
 	ogImage: "/og.png",
-	// Same value as --background in src/styles.css.
-	themeColor: "#ffffff",
+	// Same values as --background in src/styles.css.
+	themeColors: { light: "#ffffff", dark: "#111111" },
 } as const;
 
 export interface NavSection {

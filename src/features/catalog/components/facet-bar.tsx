@@ -43,7 +43,7 @@ function OptionRow({ onToggle, option }: OptionRowProps) {
 				className={cn(
 					"grid size-3.5 shrink-0 place-items-center rounded-[3px] border",
 					option.selected
-						? "border-accent-ink bg-accent-ink text-white"
+						? "border-accent-ink bg-accent-ink text-background"
 						: "border-input",
 					option.disabled && "border-border"
 				)}

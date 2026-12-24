@@ -16,6 +16,7 @@ import type { SearchActions } from "@/features/search";
 import { MAIN_CONTENT_ID } from "@/lib/main-content";
 import { seo } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { themeScript } from "@/lib/theme";
 
 import appCss from "../styles.css?url";
 
@@ -39,7 +40,6 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 				content:
 					"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
 			},
-			{ name: "theme-color", content: site.themeColor },
 			...seo({ path: "/" }).meta,
 		],
 		links: [
@@ -49,9 +49,13 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			{ rel: "apple-touch-icon", href: "/logo192.png" },
 			{ rel: "manifest", href: "/manifest.json" },
 		],
-		// Decodes the font inside the stylesheet before the first paint. Browsers
-		// do it after the first text otherwise, and that text would move.
-		scripts: [{ children: 'document.fonts.load("1em Inter")' }],
+		scripts: [
+			// Before the first paint, so a dark page never flashes white.
+			{ children: themeScript },
+			// Decodes the font inside the stylesheet before the first paint. Browsers
+			// do it after the first text otherwise, and that text would move.
+			{ children: 'document.fonts.load("1em Inter")' },
+		],
 	}),
 	shellComponent: RootDocument,
 	component: RootLayout,
@@ -59,9 +63,21 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en">
+		// The theme script adds a class before React sees the page.
+		<html lang="en" suppressHydrationWarning>
 			<head>
 				<HeadContent />
+				{/* Not in `head.meta`: the router keeps one tag per name. */}
+				<meta
+					name="theme-color"
+					media="(prefers-color-scheme: light)"
+					content={site.themeColors.light}
+				/>
+				<meta
+					name="theme-color"
+					media="(prefers-color-scheme: dark)"
+					content={site.themeColors.dark}
+				/>
 			</head>
 			<body className="bg-background font-sans text-foreground antialiased">
 				{children}

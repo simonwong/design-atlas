@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const videoClass =
 	"absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-150 data-playing:opacity-100";
 const badgeClass =
-	"absolute right-3 bottom-3 grid place-items-center rounded-full bg-foreground/80 text-background ring-1 ring-white/25";
+	"absolute right-3 bottom-3 grid place-items-center rounded-full bg-black/75 text-white ring-1 ring-white/25";
 
 function reducesMotion(): boolean {
 	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -186,7 +186,7 @@ export function ClipPlayer({ src, subject }: ClipProps & { subject: string }) {
 				aria-label={`${playing ? "Pause" : "Play"} the recording of ${subject}`}
 				className={cn(
 					badgeClass,
-					"z-10 size-10 pressable hover:bg-foreground active:bg-foreground"
+					"z-10 size-10 pressable hover:bg-black active:bg-black"
 				)}
 				onClick={toggle}
 				type="button"

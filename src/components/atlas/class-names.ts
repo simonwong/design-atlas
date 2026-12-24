@@ -31,4 +31,4 @@ export const sheetClass =
 	"translate-y-(--drawer-swipe-movement-y) bg-background shadow-overlay transition-[translate,opacity] duration-300 ease-drawer outline-none after:absolute after:inset-x-0 after:h-20 after:bg-background data-ending-style:duration-200 data-swiping:duration-0 data-swiping:select-none motion-reduce:data-ending-style:opacity-0 motion-reduce:data-starting-style:opacity-0";
 
 export const sheetBackdropClass =
-	"fixed inset-0 z-50 bg-foreground/35 opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-300 ease-drawer data-ending-style:opacity-0 data-ending-style:duration-200 data-starting-style:opacity-0 data-swiping:duration-0";
+	"fixed inset-0 z-50 bg-black/35 dark:bg-black/60 opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-opacity duration-300 ease-drawer data-ending-style:opacity-0 data-ending-style:duration-200 data-starting-style:opacity-0 data-swiping:duration-0";

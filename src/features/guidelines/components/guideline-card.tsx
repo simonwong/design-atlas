@@ -32,16 +32,19 @@ export function GuidelineCard({
 						aria-hidden="true"
 						className={cn(
 							pictureFrameClass,
-							"@container bg-background text-foreground after:transition-[box-shadow] group-hover:after:inset-ring-[#2338e0] group-active:after:inset-ring-[#2338e0]"
+							"@container after:transition-[box-shadow] group-hover:after:inset-ring-accent-ink group-active:after:inset-ring-accent-ink"
 						)}
-						style={
-							{
-								...Object.fromEntries(cssVariables(tokens)),
-								fontFamily: "var(--font-sans)",
-							} as CSSProperties
-						}
 					>
-						<div className="absolute inset-0 flex flex-col leading-tight [--spacing:1cqw]">
+						{/* The guideline's colors start here, so the frame keeps the site's. */}
+						<div
+							className="absolute inset-0 flex flex-col bg-background leading-tight text-foreground [--spacing:1cqw]"
+							style={
+								{
+									...Object.fromEntries(cssVariables(tokens)),
+									fontFamily: "var(--font-sans)",
+								} as CSSProperties
+							}
+						>
 							<div className="relative min-h-0 flex-1 overflow-hidden">
 								<GuidelineVignette pattern={tokens.navigation.pattern} />
 							</div>
